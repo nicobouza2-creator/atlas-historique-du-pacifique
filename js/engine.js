@@ -1040,7 +1040,7 @@ function togglePhoto(f){
   if(b){wasPlaying=playing;pause();}else if(wasPlaying){play();}
 }
 function updatePhotos(){
-  var show=opt.photos&&tool!=='quiz';
+  var show=opt.photos&&tool!=='quiz'&&!BARE;
   polEls.forEach(function(p){
     var on=show&&p.ci===cur.ci&&cur.t>=p.t0&&cur.t<p.t1;
     if(on&&!p.img.getAttribute('src'))p.img.src=p.src;
@@ -1847,6 +1847,8 @@ A.api={vol:function(){return VOL;},chs:function(){return CH;},ci:function(){retu
   showEnd:function(pts){pause();hush();setTool('none');cur.t=CH[cur.ci].dur;flyFrom=null;setFree(pts&&pts.length>1?fitCam(pts):null);render();updateUI();},
   hideLabels:function(b){HIDELAB=!!b;render();},release:function(){HIDELAB=false;AVOID=null;setFree(null);render();},
   avoid:function(e){AVOID=e||null;render();},
+  /* jeux (jeux-*.js) : point écran → [lon,lat] ; carte « nue » (sans tracés, noms, photos ni petites images) */
+  inv:function(x,y){return invertPt(x,y);},bare:function(b){BARE=!!b;updatePhotos();render();},
   go:function(ci){go(ci,0,false);},camNow:function(){return {lon:camNow.lon,lat:camNow.lat,z:camNow.z};},cam:function(c){setFree(c);render();},hush:hush,
   /* mode enquête (enquete.js) : jouer le chapitre, image de la carte en fin de chapitre, volets */
   play:function(){go(cur.ci,0,true);},

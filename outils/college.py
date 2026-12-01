@@ -14,7 +14,7 @@ def main(repo):
     tags = re.findall(r'<script src="js/[^"]+"></script>\n', s)
     debut, fin = s.index(tags[0]), s.index(tags[-1]) + len(tags[-1])
     ordre = ['auteur.js', 'geo.js', 'nc-geo.js', 'reperes-monde.js', 'pays.js',   # auteur.js : mention d'auteur (Nicolas BOUZA), après window.ATLAS_COLLEGE
-              'img.js', 'engine.js', 'ui.js', 'sprmap.js', 'facile.js', 'activites.js', 'enquete.js']   # sprmap.js : sprites des trajets et des lieux
+              'img.js', 'engine.js', 'ui.js', 'sprmap.js', 'facile.js', 'activites.js', 'jeux-socle.js', 'jeux-carte.js', 'jeux-carte2.js', 'jeux-temps.js', 'jeux-temps2.js', 'enquete.js']   # sprmap.js : sprites des trajets et des lieux
     ordre += ['enq-%s.js' % v for v in VOLETS if os.path.exists(os.path.join(repo, 'js', 'enq-%s.js' % v))] + ['galerie.js']
     ordre += ['d-%s.js' % v for v in VOLETS if os.path.exists(os.path.join(repo, 'js', 'd-%s.js' % v))]   # mode facile, quiz, galerie
     ordre += ['v-%s.js' % v for v in VOLETS] + ['college.js', 'passerelle.js', 'orga.js']   # passerelle.js : onglets vers l'autre atlas
