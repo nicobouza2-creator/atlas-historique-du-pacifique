@@ -12,7 +12,7 @@ var TH_DARK={light:false,bg:'#050f1c',sea0:'#17557f',sea1:'#071d33',flat:['#0c2f
 var TH_LIGHT={light:true,bg:'#ffffff',sea0:'#eef5fb',sea1:'#dcebf6',flat:['#e9f2f9','#e9f2f9','#e9f2f9'],land:'#f6f1e3',coast:'rgba(60,55,45,.95)',cw:1,grat:'rgba(40,80,120,.16)',ink:'#12202e',sub:'#3a4b5c',halo:'rgba(255,255,255,.96)',gold:'#7a4a00',mk:'#12202e',casing:'rgba(20,30,40,.8)',ocean:'rgba(40,90,140,.85)',cont:'rgba(90,70,30,.8)',line:'rgba(150,100,0,.8)',linet:'rgba(110,70,0,.95)'};
 /* carte marine (écran) : eau blanche et petits fonds bleus, terre chamois, encre bleu nuit, magenta pour les repères */
 var TH_CARTE={id:'C',light:true,bg:'#f3f6f4',sea0:'#e3f0f5',sea1:'#b7d8e5',flat:['#c6e0ea','#e3f0f5','#c6e0ea'],land:'#f3ead0',coast:'rgba(17,41,58,.92)',cw:0.8,grat:'rgba(17,41,58,.13)',ink:'#11293a',sub:'#33505f',halo:'rgba(255,255,255,.95)',gold:'#b0206f',mk:'#11293a',casing:'rgba(17,41,58,.78)',ocean:'rgba(32,92,128,.9)',cont:'rgba(96,72,18,.85)',line:'rgba(17,41,58,.5)',linet:'rgba(17,41,58,.9)'};
-var TH=TH_CARTE,EXPORT=false,BARE=false,JEU=0;   /* JEU (jeux.js) : 1 = carte nue sans aucun nom, 2 = carte nue avec les noms du fond (communes, pays) */
+var TH=TH_CARTE,EXPORT=false,BARE=false;
 var GOLD='#ffd166',FONT='"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Lexend","Segoe UI",system-ui,sans-serif',RAD=Math.PI/180;
 function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
 function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
@@ -339,7 +339,7 @@ function drawSpr(key,x,y,dir,ang,sc,tt){
 }
 /* petite image posée sur un lieu (étiquette avec ic:'clé') : taille liée à celle du texte, surface égale d'un sprite à l'autre */
 function icDim(Lb,fs){
-  if(!Lb.ic||!opt.sprites||NUMS||BARE||JEU)return null;
+  if(!Lb.ic||!opt.sprites||NUMS||BARE)return null;
   var k=sprAny(Lb.ic);if(!k)return null;
   var im=SPR[k],q=Math.sqrt(clamp(im.width/im.height,0.55,1.8)),h0=fs*2.35*clamp(0.92+0.06*Math.sqrt(Math.max(1,camNow.z||1)),0.92,1.45)*((Lb.gold||Lb.big)?1.15:1);
   return {k:k,im:im,w:h0*q,h:h0/q};
@@ -750,7 +750,7 @@ var COMG=null,COMSEEN=false,FULLR=false;
    (s'il reste de la place, et jamais par-dessus le nom qui les a remplacés), avec les continents et les océans. */
 var DOCL=false,SNAPN=[];   /* SNAPN : noms réellement écrits sur la dernière carte exportée (api.snapNames) */
 function comOn(){
-  var C=window.NCG&&NCG.communes;if(!C||!opt.communes||BARE||JEU===1||KPX<9500)return null;
+  var C=window.NCG&&NCG.communes;if(!C||!opt.communes||BARE||KPX<9500)return null;
   if(d3.geoDistance(center,[165.9,-21.3])>0.07+0.75*Math.max(W,H)/KPX)return null;
   return C;
 }
@@ -779,7 +779,7 @@ function drawComNames(){
    Données : js/reperes-monde.js (outils/geo/reperes_monde.js). Sur une carte du passé, ce sont des repères pour se situer. */
 var WORLDSEEN=false;
 function drawWorldRef(){
-  var D=window.REPM;if(!D||!opt.reperes||BARE||JEU===1||EXPORT||KPX<330||comOn())return;
+  var D=window.REPM;if(!D||!opt.reperes||BARE||EXPORT||KPX<330||comOn())return;
   var fs=clamp(KPX/900,10,14.5),boxes=LBOX.slice(),i,k=KPX/57.2958;
   function free(b){for(i=0;i<boxes.length;i++){var o=boxes[i];if(o&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])return false;}return true;}
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
@@ -879,7 +879,7 @@ function render(){
   applyCam(free||camAt(cur.ci,tt));
   var K=clamp(Math.min(W,H*1.25)/420,0.8,1.6),flat=projKind!=='globe';
   TIER=EXPORT?-1:tierFor();
-  var Z=BARE||JEU?[]:(ch.zones||[]);
+  var Z=BARE?[]:(ch.zones||[]);
   CK=camKey();
   var under=function(){drawBase(ch,Z,tt,flat);drawLand();drawRegs(Z,tt);drawZones(Z,tt);drawComLines();
     if(TH.light&&Z.length){ctx.strokeStyle=TH.coast;ctx.lineWidth=TH.cw;ctx.stroke(landPath());}};
@@ -892,10 +892,10 @@ function render(){
     prevBK=bk;
   }
   if(opt.lines)drawGeoLines();
-  if(!BARE&&!JEU)drawChLines(ch,tt);
-  if(!BARE&&!JEU){(ch.routes||[]).forEach(function(rt){drawRoute(rt,tt,K);});if(!EXPORT)drawPulses(ch.pulses||[],tt,K);}
+  if(!BARE)drawChLines(ch,tt);
+  if(!BARE){(ch.routes||[]).forEach(function(rt){drawRoute(rt,tt,K);});if(!EXPORT)drawPulses(ch.pulses||[],tt,K);}
   if(opt.names&&!DOCL)drawNames();
-  if(!BARE&&!JEU&&opt.labels&&tool!=='quiz'&&!HIDELAB)(EXPORT?drawLabelsX:drawLabels)(ch.labels||[],tt);else{LBOX=[];LTXT=[];}
+  if(!BARE&&opt.labels&&tool!=='quiz'&&!HIDELAB)(EXPORT?drawLabelsX:drawLabels)(ch.labels||[],tt);else{LBOX=[];LTXT=[];}
   if(DOCL&&!BARE)drawNames(LBOX,LTXT);
   if(tool!=='quiz'&&!HIDELAB){drawComNames();drawWorldRef();}
   if(!EXPORT)drawTools();
@@ -934,7 +934,7 @@ function drawBase(ch,Z,tt,flat){
   if(TH.light){ctx.strokeStyle='rgba(60,55,45,.6)';ctx.lineWidth=1;ctx.stroke();}
   if(c.z<6){ctx.beginPath();path(c.z<0.9?GRAT30:c.z<2.2?GRAT15:GRAT5);ctx.strokeStyle=TH.grat;ctx.lineWidth=0.7;ctx.stroke();}
   for(i=0;i<Z.length;i++)if(Z[i].k==='shelf')drawZone(Z[i],tt);
-  if(!BARE&&!JEU&&ch.lagoon!=null&&tt>=ch.lagoon){
+  if(!BARE&&ch.lagoon!=null&&tt>=ch.lagoon){
     var la=sstep((tt-ch.lagoon)/1.5),kmpx=R/6371;
     ctx.save();ctx.lineJoin='round';
     ctx.beginPath();path(LAGOON);ctx.strokeStyle='rgba(94,234,212,'+(0.2*la)+')';ctx.lineWidth=Math.max(5,26*kmpx);ctx.stroke();
@@ -1040,7 +1040,7 @@ function togglePhoto(f){
   if(b){wasPlaying=playing;pause();}else if(wasPlaying){play();}
 }
 function updatePhotos(){
-  var show=opt.photos&&tool!=='quiz';
+  var show=opt.photos&&tool!=='quiz'&&!BARE;
   polEls.forEach(function(p){
     var on=show&&p.ci===cur.ci&&cur.t>=p.t0&&cur.t<p.t1;
     if(on&&!p.img.getAttribute('src'))p.img.src=p.src;
@@ -1053,7 +1053,7 @@ function updatePhotos(){
 function setCorner(p,c){if(p.cur===c)return;p.el.classList.remove('p-'+p.cur);p.el.classList.add('p-'+c);p.cur=c;}
 function placePhoto(p){
   var ch=CH[p.ci];
-  if(!ch||!opt.labels||HIDELAB||JEU||free||!W||!H||!elPhotos.clientWidth){setCorner(p,p.pos);return;}
+  if(!ch||!opt.labels||HIDELAB||free||!W||!H||!elPhotos.clientWidth){setCorner(p,p.pos);return;}
   var used={};polEls.forEach(function(o){if(o!==p&&o.on&&o.ci===p.ci)used[o.cur]=1;});
   var cand=['tr','tl','bl'];if(p.pos==='br')cand.push('br');
   cand=cand.filter(function(c){return c===p.pos||!used[c];});
@@ -1845,10 +1845,10 @@ var A=window.ATLAS={CO:CO,r:r,L:L,Pu:Pu,Ph:Ph,Sh:Sh,Lz:Lz,Rg:Rg,
 A.api={vol:function(){return VOL;},chs:function(){return CH;},ci:function(){return cur.ci;},canvas:function(){return canvas;},
   pt:function(lon,lat){if(hidden([lon,lat],1.42))return null;var q=projection([lon,lat]);return q&&isFinite(q[0])?q:null;},
   showEnd:function(pts){pause();hush();setTool('none');cur.t=CH[cur.ci].dur;flyFrom=null;setFree(pts&&pts.length>1?fitCam(pts):null);render();updateUI();},
-  hideLabels:function(b){HIDELAB=!!b;render();},release:function(){HIDELAB=false;JEU=0;AVOID=null;setFree(null);render();},
-  /* jeux (jeux*.js) : carte nue, point d'écran → longitude/latitude, cadrage d'une liste de points */
-  jeu:function(k){JEU=k||0;render();},inv:function(x,y){var p=projection.invert&&projection.invert([x,y]);return p&&isFinite(p[0])&&!hidden(p,1.42)?p:null;},fit:function(pts){return fitCam(pts);},spr:function(k){return sprSrc(k);},
+  hideLabels:function(b){HIDELAB=!!b;render();},release:function(){HIDELAB=false;AVOID=null;setFree(null);render();},
   avoid:function(e){AVOID=e||null;render();},
+  /* jeux (jeux-*.js) : point écran → [lon,lat] ; carte « nue » (sans tracés, noms, photos ni petites images) */
+  inv:function(x,y){return invertPt(x,y);},spr:function(k){return sprSrc(k);},bare:function(b){BARE=!!b;updatePhotos();render();},
   go:function(ci){go(ci,0,false);},camNow:function(){return {lon:camNow.lon,lat:camNow.lat,z:camNow.z};},cam:function(c){setFree(c);render();},hush:hush,
   /* mode enquête (enquete.js) : jouer le chapitre, image de la carte en fin de chapitre, volets */
   play:function(){go(cur.ci,0,true);},
