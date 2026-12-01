@@ -501,7 +501,7 @@ function addCard(){
   var tx=h('span','tab-tx');tx.appendChild(h('span','tab-t','Tout en même temps'));tx.appendChild(h('small','','1 carte · '+D.length+' événements · toute l’histoire'));
   tx.appendChild(h('span','tab-s','Tous les événements des volets d’histoire sur une seule carte, avec un curseur du temps : ce qui se passe au même moment ailleurs dans le monde.'));
   b.appendChild(tx);b.onclick=function(){open();};
-  var ref=tabs.children[4]||null;tabs.insertBefore(b,ref);
+  var ref=tabs.querySelector('.tab[data-v="geonc"]')||tabs.children[4]||null;tabs.insertBefore(b,ref);
 }
 var HASH0=location.hash;   /* lu tout de suite : le moteur remplace l'adresse au démarrage */
 function init(){

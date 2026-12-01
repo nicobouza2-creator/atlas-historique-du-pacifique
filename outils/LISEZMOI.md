@@ -120,3 +120,13 @@ Vérifié le 16/11/2026 : le générateur reproduit les dossiers publiés ; seul
 - **Modules** recolorés par jetons : `activites.js`, `enquete.js`, `entoure.js`, `simul.js` (thème d'écran `THC`, couleurs de frise `frCol()`), barre de `sequence.js`. `college.html` est refait par `college.py` : il suit `index.html`.
 - **Pas refait** : l'Espace collège (`js/college.js`, encore ses couleurs à lui), les vignettes du sommaire, les PDF de fiches et de dossiers (ils gardent leur mise en page propre). Les cartes exportées utilisent maintenant Atkinson si la police est fournie à la page d'export.
 - **Contrôles** : `tests/regression.js` 41 (école) / 2 (collège), inchangé ; `valider_enquetes.js` OK sur les 12 volets. Captures : d3 et polices servis en local (`@fontsource/besley`, `@fontsource/atkinson-hyperlegible-next`).
+
+## Organisation lisible du 01/12/2026, après-midi (même branche)
+Retour d'une collègue qui découvrait l'atlas : elle ne saisissait pas tout de suite la logique. Corrections :
+- **Sommaire** rangé par matière (Histoire, Géographie, Enseignement moral et civique ; au collège, par classe : « Histoire en 4e », « Histoire en 3e »), cartouche « Comment lire cet atlas » (volet → chapitres → étapes → jeux, enquête, fiche), interrupteur « Niveau : école primaire / collège » (`passerelle.js`).
+- **Fil d'Ariane** : « ‹ Sommaire · Histoire » au-dessus du titre du volet (`#vDisc`).
+- **Outils en deux groupes** : « En classe » (Lecture, Jeux, Enquête, Projeter) et « Pour préparer » (Fiche, Réglages). L'enquête a son bouton (`.tbtn[data-enq]`), le tiroir « Activités » devient « Jeux et exercices ».
+- **Niveaux écrits** : « Chapitre 1 sur 9 » dans le sélecteur, « Étape 1 sur 4 » au-dessus du récit (`#stepk`, `updateUI`), minuteur en « 0:03 / 0:44 ».
+- **Frise** légendée (« Les chapitres du volet dans le temps · touche une barre pour y aller »), dates qui se chevauchent ou débordent masquées (`frClean`, graduations principales prioritaires).
+- **Mode d'emploi guidé** (`js/orga.js`) : 7 bulles (volet, chapitre, carte, étapes, frise, outils, bouton « ? »), lancé à la première ouverture (clé `localStorage` `atlas-mode-emploi-vu`, jamais sous Playwright : `navigator.webdriver`), puis avec le bouton « ? ». `window.__tour()` / `__tourStop()` pour les tests. `orga.js` est chargé en dernier dans `index.html` et ajouté à `college.py`.
+- Contrôles : `regression.js` 41 / 2 inchangé ; captures 390, 1024, 1366 px ; boutons Enquête, Jeux et « ? » essayés par script.

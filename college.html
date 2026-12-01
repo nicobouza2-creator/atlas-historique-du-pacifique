@@ -319,6 +319,50 @@ body.started .tab[aria-current=true] .tab-t::after{content:'en cours';margin-lef
   .home-h p.aut-home{margin-top:4px}
 }
 
+/* ---------- Organisation lisible (01/12/2026) : fil d'Ariane, outils en deux groupes, chapitre et étape écrits en toutes lettres,
+   frise légendée, sommaire rangé par matière avec un cartouche « Comment lire cet atlas » ---------- */
+.head{position:relative}
+.vbtn{padding-right:46px}
+.vbtn-k{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.crumb{font-weight:700;color:var(--magenta)}
+.vbtn:hover .crumb,.vbtn:focus-visible .crumb{text-decoration:underline}
+#vDisc:not(:empty)::before{content:'·';margin-right:8px;color:var(--muted)}
+.helpbtn{position:absolute;right:0;top:0;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font:700 19px/1 var(--font-display);display:flex;align-items:center;justify-content:center}
+.tools{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr);gap:10px;align-items:end}
+.tgrp{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tgk{font:600 12px/1.1 var(--font-body);color:var(--muted);padding-left:1px}
+.tgb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.tgp .tgk{border-left:1px solid var(--rule);margin-left:-6px;padding-left:6px}
+.tbtn .lb{font-size:11.5px}
+.chnow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n k" "n t";column-gap:9px;row-gap:1px;align-items:center}
+.chnow b{grid-area:n}.chnow small{grid-area:k;font-size:12px;line-height:1.15}.chnow span{grid-area:t}
+.stepk{font:600 12.5px/1.2 var(--font-body);color:var(--muted);margin:0 0 3px}
+.stepk:empty{display:none}
+.frise{height:82px}
+.fr-cap{position:absolute;left:6px;top:2px;font:600 11px/12px var(--font-body);color:var(--muted);white-space:nowrap;pointer-events:none}
+.fr-axis,.fr-tick{top:61px}.fr-lab{top:68px}
+.fr-lab.fr-hide{visibility:hidden}
+.home-how{border:2px solid var(--ink);background:var(--sheet);padding:12px 16px 12px;max-width:40em;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.home-how h2{margin:0 0 6px;font:700 19px/1.2 var(--font-display)}
+.home-how ol{margin:0;padding:0;list-style:none;counter-reset:how;display:flex;flex-direction:column;gap:6px}
+.home-how li{counter-increment:how;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.4}
+.home-how li::before{content:counter(how);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/1 var(--font-body)}
+.home-how p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.howq{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;font:700 13px/1 var(--font-display);color:var(--ink)}
+.tab-grp{display:flex;align-items:baseline;gap:10px;padding:10px 0 3px;font:italic 600 15px/1.2 var(--font-display);color:var(--magenta);border-bottom:1px solid var(--rule)}
+.tab-grp:first-child{padding-top:5px}
+.tab-grp small{font:400 13px/1.2 var(--font-body);font-style:normal;color:var(--muted)}
+@media (min-width:900px){.home-how{grid-column:2;grid-row:1/-1;align-self:end;justify-self:end;margin-bottom:6px}}
+@media (min-width:900px) and (max-height:820px){.home-how{padding:10px 14px}.home-how li{font-size:14px}.tab-grp{padding-top:6px}}
+/* mode d'emploi guidé */
+.tour{position:fixed;inset:0;z-index:10050;pointer-events:auto}
+.tour-hole{position:fixed;border:3px solid var(--magenta);border-radius:6px;box-shadow:0 0 0 9999px rgba(17,41,58,.55);transition:all .25s ease;pointer-events:none}
+.tour-box{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--sheet);color:var(--ink);border:2px solid var(--ink);padding:14px 16px 12px;box-shadow:0 14px 40px rgba(17,41,58,.35);font-family:var(--font-body)}
+.tour-box h3{margin:0 0 6px;font:700 18px/1.2 var(--font-display)}
+.tour-box p{margin:0;font-size:15.5px;line-height:1.45}
+.tour-k{font:600 12px/1 var(--font-body);color:var(--muted);margin-bottom:6px}
+.tour-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.tour-hole{transition:none}}
 /* ---------- Ordinateur et TBI : la carte prend tout l'écran libre, la marge reste à droite ---------- */
 @media (min-width:980px) and (min-height:560px){
   html,body{height:100%;overflow:hidden}
@@ -382,15 +426,21 @@ body.pj .pj-ctl .primary{flex:1 1 auto}
   <div class="colR">
     <div class="head">
       <button type="button" class="vbtn" id="homeBtn" aria-haspopup="dialog" title="Ouvrir le sommaire pour changer de volet">
-        <span class="vbtn-k">Atlas d’histoire — Collège</span>
-        <span class="vbtn-t"><span id="vTitle"></span><i aria-hidden="true">sommaire</i></span>
+        <span class="vbtn-k"><span class="crumb">‹ Sommaire</span><span id="vDisc"></span></span>
+        <span class="vbtn-t"><span id="vTitle"></span></span>
       </button>
+      <button type="button" class="helpbtn" id="helpBtn" title="Mode d’emploi : comment s’organise l’atlas" aria-label="Mode d’emploi">?</button>
       <div class="tools" role="toolbar" aria-label="Outils">
+       <div class="tgrp" role="group" aria-labelledby="tgk1"><span class="tgk" id="tgk1">En classe</span><div class="tgb">
         <button type="button" class="tbtn" data-drawer="aa" aria-expanded="false" title="Texte facile, gros texte, lecture à voix haute"><span class="ic" aria-hidden="true">Aa</span><span class="lb">Lecture</span></button>
-        <button type="button" class="tbtn" data-drawer="act" aria-expanded="false" title="Activités pour les élèves"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="lb">Activités</span></button>
-        <button type="button" class="tbtn" data-drawer="fiche" aria-expanded="false" title="Fiche du chapitre, repères et programmes"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5c-2-1.4-4.6-1.9-8-1.6v13c3.4-.3 6 .2 8 1.6 2-1.4 4.6-1.9 8-1.6v-13c-3.4-.3-6 .2-8 1.6z"/><path d="M12 6.5v13"/></svg></span><span class="lb">Fiche prof</span></button>
-        <button type="button" class="tbtn" data-drawer="set" aria-expanded="false" title="Réglages, outils de carte, exports"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span class="lb">Réglages</span></button>
+        <button type="button" class="tbtn" data-drawer="act" aria-expanded="false" title="Jeux et exercices sur le chapitre affiché"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="lb">Jeux</span></button>
+        <button type="button" class="tbtn" data-enq title="Mode enquête : documents à analyser pas à pas, dossier à imprimer (PDF, Word)"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.6 14.6 20 20"/></svg></span><span class="lb">Enquête</span></button>
         <button type="button" class="tbtn" id="fs" aria-pressed="false" title="Projection plein écran : carte et texte seuls (touche F)"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="lb">Projeter</span></button>
+       </div></div>
+       <div class="tgrp tgp" role="group" aria-labelledby="tgk2"><span class="tgk" id="tgk2">Pour préparer</span><div class="tgb">
+        <button type="button" class="tbtn" data-drawer="fiche" aria-expanded="false" title="Fiche du chapitre, repères et programmes"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5c-2-1.4-4.6-1.9-8-1.6v13c3.4-.3 6 .2 8 1.6 2-1.4 4.6-1.9 8-1.6v-13c-3.4-.3-6 .2-8 1.6z"/><path d="M12 6.5v13"/></svg></span><span class="lb">Fiche</span></button>
+        <button type="button" class="tbtn" data-drawer="set" aria-expanded="false" title="Réglages, outils de carte, exports"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><span class="lb">Réglages</span></button>
+       </div></div>
       </div>
     </div>
 
@@ -404,6 +454,7 @@ body.pj .pj-ctl .primary{flex:1 1 auto}
     <div class="stick">
       <section class="caption" id="cap" aria-live="off">
         <div class="pj-ch" id="pjCh"></div>
+        <div class="stepk" id="stepk"></div>
         <div class="era"><span id="era"></span><span class="unc" id="unc" hidden>Hypothèse : on cherche encore</span></div>
         <p id="txt"></p>
         <div class="pj-ctl" role="group" aria-label="Commandes de la projection">
@@ -443,6 +494,15 @@ body.pj .pj-ctl .primary{flex:1 1 auto}
       </div>
       <button type="button" id="homeX" aria-label="Fermer et revenir à la carte">✕</button>
     </header>
+    <section class="home-how" aria-labelledby="howT">
+      <h2 id="howT">Comment lire cet atlas</h2>
+      <ol>
+        <li><span><b>Un volet</b>, c’est un grand thème : choisis-le dans la liste.</span></li>
+        <li><span>Chaque volet se découpe en <b>chapitres</b>. Un chapitre est une carte animée qui avance en quelques <b>étapes</b>, avec le texte à côté.</span></li>
+        <li><span>Sur le chapitre affiché : des <b>jeux</b>, une <b>enquête</b> avec son dossier à imprimer, la <b>fiche du prof</b>.</span></li>
+      </ol>
+      <p>Le bouton <span class="howq" aria-hidden="true">?</span> en haut de la carte rouvre le mode d’emploi.</p>
+    </section>
     <div class="tabs" id="tabs" role="list" aria-label="Volets de l’atlas"></div>
     <p class="note">Clavier ou télécommande : Espace = lecture ou pause · → = étape suivante · ← = étape précédente · F = plein écran. Tracés schématiques : les flèches, pirogues et navires montrent des directions, pas des trajets exacts. Les dates anciennes sont approximatives ; le badge « Hypothèse » et les pointillés signalent ce qui est encore discuté par les chercheurs. Photos et documents réels (aucune image générée), crédits sous chaque image. Fonds de carte Natural Earth (domaine public) ; côtes de la Nouvelle-Calédonie © contributeurs OpenStreetMap (ODbL).</p>
   </div>
@@ -458,14 +518,13 @@ body.pj .pj-ctl .primary{flex:1 1 auto}
       <label class="big-opt"><input type="checkbox" data-opt="step"><span><b>Pause à chaque étape</b><small>La carte attend qu’on appuie sur « Étape ▶ » : le temps de lire et d’expliquer.</small></span></label>
     </section>
 
-    <section data-sec="act" data-title="Activités" hidden>
-      <p class="hint">Sur le chapitre affiché.</p>
+    <section data-sec="act" data-title="Jeux et exercices" hidden>
+      <p class="hint">Sur le chapitre affiché. L’enquête a son propre bouton, à côté.</p>
       <div class="tiles">
         <button type="button" class="tile" data-act="noms"><span class="ti" aria-hidden="true">📍</span><b>Placer les noms</b><small>Glisser chaque nom sur son point.</small></button>
         <button type="button" class="tile" data-tool="quiz" aria-pressed="false"><span class="ti" aria-hidden="true">🎯</span><b>Où est… ?</b><small>Cliquer au bon endroit de la carte.</small></button>
         <button type="button" class="tile" data-act="frise"><span class="ti" aria-hidden="true">🔢</span><b>Remettre dans l’ordre</b><small>Les étapes du chapitre.</small></button>
         <button type="button" class="tile" data-act="qcm"><span class="ti" aria-hidden="true">❓</span><b>Quiz</b><small>Questions sur le chapitre.</small></button>
-        <button type="button" class="tile wide" data-enq><span class="ti" aria-hidden="true">🔎</span><b>Mode enquête</b><small>Documents à analyser pas à pas, niveau primaire ou collège, dossier à imprimer (PDF, Word).</small></button>
       </div>
     </section>
 
@@ -571,6 +630,7 @@ body.pj .pj-ctl .primary{flex:1 1 auto}
 <script src="js/v-republique.js"></script>
 <script src="js/college.js"></script>
 <script src="js/passerelle.js"></script>
+<script src="js/orga.js"></script>
 <script>
 /* Protection légère contre la copie en bloc : pas de sélection hors champs de saisie, pas de clic droit ni de glisser sur les cartes et
    les images, copie de texte limitée. Un utilisateur averti peut toujours enregistrer la page (voir README, « Protection »). */

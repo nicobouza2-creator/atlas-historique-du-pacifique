@@ -39,7 +39,7 @@
     now.querySelector('b').textContent=b?b.textContent:String(i+1);
     now.querySelector('b').style.setProperty('--c',c.style.getPropertyValue('--c'));
     now.querySelector('span').textContent=c.lastChild&&c.lastChild.nodeType===3?c.lastChild.nodeValue:'';
-    now.querySelector('small').textContent='sur '+all.length;
+    now.querySelector('small').textContent='Chapitre '+(i+1)+' sur '+all.length;
     document.getElementById('chL').disabled=i<=0;document.getElementById('chR').disabled=i>=all.length-1;
   }
   function step(d){var all=chips.querySelectorAll('.chip'),i=[].indexOf.call(all,curChip()),t=all[i+d];if(t)t.click();}
