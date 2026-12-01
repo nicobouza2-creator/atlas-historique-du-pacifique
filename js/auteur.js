@@ -6,7 +6,7 @@
    ce script la remet si elle a disparu (accueil, carte, Fiche prof) et fournit le texte aux exports (cartes, fiches, Word). */
 (function(){
 'use strict';
-var COL=!!window.ATLAS_COLLEGE,TITRE=COL?'Atlas d’histoire — Collège':'Atlas historique du Pacifique';
+var COL=!!window.ATLAS_COLLEGE,TITRE=window.ATLAS_TITRE||(COL?'Atlas d’histoire — Collège':'Atlas historique du Pacifique');
 var A=window.ATLAS_AUTEUR={
   nom:'Nicolas BOUZA',annee:2026,titre:TITRE,
   role:'Idée, conception et réalisation',

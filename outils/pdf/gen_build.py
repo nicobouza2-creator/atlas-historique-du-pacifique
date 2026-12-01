@@ -166,7 +166,8 @@ def build1(vol, ci):
     return total
 
 COLLEGE = {'colonies', 'guerres', 'monde45', 'republique'}   # volets de l’atlas du collège : autre nom d’atlas, deux parcours au lieu de deux niveaux
-def NOM(vol): return 'ATLAS D’HISTOIRE — COLLÈGE' if vol in COLLEGE else 'ATLAS HISTORIQUE DU PACIFIQUE'
+GEO = {'lieux'}   # volets de l’atlas de géographie
+def NOM(vol): return 'ATLAS DE GÉOGRAPHIE' if vol in GEO else 'ATLAS D’HISTOIRE — COLLÈGE' if vol in COLLEGE else 'ATLAS HISTORIQUE DU PACIFIQUE'
 def NIV(vol): return ('Parcours guidé', 'Parcours autonome') if vol in COLLEGE else ('École primaire', 'Collège')
 def CAH(vol): return ('Parcours guidé', 'Parcours autonome') if vol in COLLEGE else ('Niveau école primaire', 'Niveau collège')
 HIST = {'pacifique', 'caledonie', 'monde', 'decouvertes', 'colonies', 'guerres', 'monde45', 'republique'}   # volets d’histoire : en-tête « historiques », méthode du témoin

@@ -27,7 +27,7 @@ def main(repo, only=None):
         pg.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(body='', content_type='text/css'))
         pg.route('**/fonts.gstatic.com/**', lambda r: r.abort())
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto('http://127.0.0.1:%d/index.html' % srv.server_address[1])
+        pg.goto('http://127.0.0.1:%d/%s' % (srv.server_address[1], os.environ.get('PAGE', 'index.html')))   # PAGE=geographie.html pour l'atlas de géographie
         pg.wait_for_timeout(1500)
         vols = pg.evaluate("()=>ATLAS.api.vols().map(function(v){return [v.id,v.chapters.length];})")
         for i, (vid, n) in enumerate(vols):

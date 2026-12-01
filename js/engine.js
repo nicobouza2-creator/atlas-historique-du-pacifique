@@ -1610,7 +1610,7 @@ function composePage(ci,o){
     for(var q=0;q<3&&y+60<FOOT;q++){y+=56;c.fillText('……………………………………………………',x1,y);}
   }
   c.fillStyle='#5b6b7a';c.font='400 21px '+FONT;c.textAlign='left';
-  c.fillText('Atlas historique du Pacifique · tracés schématiques, dates approximatives pour les périodes anciennes · fond de carte Natural Earth, côtes de la NC © OpenStreetMap',M,PH-M+12);
+  c.fillText((window.ATLAS_TITRE||'Atlas historique du Pacifique')+' · tracés schématiques, dates approximatives pour les périodes anciennes · fond de carte Natural Earth, côtes de la NC © OpenStreetMap',M,PH-M+12);
   c.font='400 17px '+FONT;c.fillStyle='#8a97a3';c.fillText((window.ATLAS_AUTEUR?ATLAS_AUTEUR.ligne:'© 2026 Nicolas BOUZA · CC BY-NC-ND 4.0')+' · usage en classe, pas d’usage commercial',M,PH-M+38);
   return pg;
 }

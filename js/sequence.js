@@ -242,18 +242,18 @@ SEQ.build=function(opt){
    objlang:'Raconter, présenter un document, justifier en citant ; lexique du chapitre.',
    lexique:(ch.mots||[]).map(function(m){return '<b>'+m[0]+'</b> : '+m[1];}),
    prerequis:prev?'Chapitre précédent : '+q(prev.short)+'. Savoir lire une frise et la légende d’une carte.':'Savoir lire une frise et la légende d’une carte.',
-   materiel:['Atlas historique du Pacifique (TBI, tablettes) : carte animée, activités, mode enquête',dos,'Frise de la classe, carte murale, cahier'],
+   materiel:[(window.ATLAS_TITRE||'Atlas historique du Pacifique')+' (TBI, tablettes) : carte animée, activités, mode enquête',dos,'Frise de la classe, carte murale, cahier'],
    croisements:['Français : lecture documentaire, récit oral et écrit, lexique',geo?'Histoire : situer les faits dans le temps':'Géographie : localiser, lire une carte et sa légende','Mathématiques : lire un tableau, calculer une durée'],
    demarche:'Démarche d’enquête : déclencheur et hypothèses, carte animée, étude de documents de natures variées, mise en commun, structuration (carte, frise, leçon), évaluation.',
    criteres:(E?pg.map(function(p){return p.i;}):[]).concat(mots.length?['Il emploie à bon escient : '+mots.join(', ')+'.']:[]),
    obstacles:(E?E.h.slice(1).map(function(h){return 'Représentation initiale possible : '+q(h);}):[]).concat(['Confusion entre la date d’un document et la date des faits qu’il montre.','Lecture de la carte : échelle, sens des flèches, tracés schématiques (à dire aux élèves).','Durées longues : s’appuyer sur la frise à chaque séance.']),
    diff:['« Texte facile », « Gros texte », « Lire à voix haute », « Pause à chaque étape »','Enquête et cahiers à deux niveaux (primaire / collège)','Activités au doigt (TBI, tablette) pour les élèves gênés par l’écrit','Travail en binôme ; un adulte auprès du groupe le plus fragile pendant l’enquête'],
-   nc:'',biblio:['Atlas historique du Pacifique, volet '+q(V.title)+', chapitre '+(ci+1)+' (Nicolas Bouza)'].concat(ch.wiki?['Pour le maître : '+[].concat(ch.wiki).map(function(w){return typeof w=='string'?w:(w[0]||w.t||'');}).join(', ')]:[]).concat((ch.src||[]).map(function(x){return 'Source : '+x[0]+' — '+x[1];})),
+   nc:'',biblio:[(window.ATLAS_TITRE||'Atlas historique du Pacifique')+', volet '+q(V.title)+', chapitre '+(ci+1)+' (Nicolas Bouza)'].concat(ch.wiki?['Pour le maître : '+[].concat(ch.wiki).map(function(w){return typeof w=='string'?w:(w[0]||w.t||'');}).join(', ')]:[]).concat((ch.src||[]).map(function(x){return 'Source : '+x[0]+' — '+x[1];})),
    trace:'<p>'+(fac.length&&pr?fac.map(clean).join(' '):recit.join(' '))+'</p>'+(mots.length?'<p><b>Mots à connaître :</b> '+mots.join(', ')+'.</p>':'')+(E?'<p><b>Réponse à notre question :</b> '+E.f.r+'</p>':''),
    evaluation:['Formative : carnet d’indices de l’enquête, carte légendée.','Sommative (séance '+S.length+') — questions et réponses attendues :'].concat((ch.q||[]).map(function(x){return x[0]+' → <i>'+x[1]+'</i>';})),
-   pied:'Fiche générée par l’Atlas historique du Pacifique à partir du chapitre. Trame des fiches séance de la DENC (phases '+(emc?'EMC':'Histoire-Géographie')+'). Compétences et repères à vérifier dans le référentiel LSU avant saisie.',
+   pied:'Fiche générée par l’'+(window.ATLAS_TITRE||'Atlas historique du Pacifique')+' à partir du chapitre. Trame des fiches séance de la DENC (phases '+(emc?'EMC':'Histoire-Géographie')+'). Compétences et repères à vérifier dans le référentiel LSU avant saisie.',
    prolong:(function(){var P=PLUS[V.id]||PLUS0;return [['Variantes de la séquence et des séances',SEQ.variantes()],['Autres façons de travailler la notion',P.m],['Sortie ou rencontre possible',P.s],['Arts plastiques, histoire des arts',P.a],['Lecture-compréhension (français)','Fiche élève en annexe : le récit du chapitre et ses questions, à mener en séance de lecture (repérer les informations, justifier en citant le texte). Version courte : option « Texte facile » de l’atlas.']];})(),
-   annexe:(window.EXOS?EXOS.sheet(V.id+'-'+ci,EXOS.mapTask?EXOS.mapTask():null):'')+SEQ.lecture(ch.short+(ch.dates?' ('+ch.dates+')':''),'<p>'+recit.join('</p><p>')+'</p>',(ch.q||[]).map(function(x){return [x[0],x[1]];}),'Récit de l’Atlas historique du Pacifique.'),
+   annexe:(window.EXOS?EXOS.sheet(V.id+'-'+ci,EXOS.mapTask?EXOS.mapTask():null):'')+SEQ.lecture(ch.short+(ch.dates?' ('+ch.dates+')':''),'<p>'+recit.join('</p><p>')+'</p>',(ch.q||[]).map(function(x){return [x[0],x[1]];}),'Récit de l’'+(window.ATLAS_TITRE||'Atlas historique du Pacifique')+'.'),
    seances:S};
 };
 var PLUS={
