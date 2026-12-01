@@ -52,13 +52,13 @@ SEQ.html=function(F){
 };
 function dur(s){return s.phases.reduce(function(a,p){return a+p.d;},0);}
 SEQ.css='.fsq-ov{position:fixed;inset:0;z-index:20000;background:#e9edf2;color:#1b2430;display:flex;flex-direction:column;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}'+
- '.fsq-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#1f2d3d;color:#fff}'+
- '.fsq-bar b{flex:1 1 180px;font-size:16px}.fsq-bar button,.fsq-bar select{font:600 14px system-ui,sans-serif;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid #5b6b7d;background:#2f4156;color:#fff;cursor:pointer}'+
- '.fsq-bar button.pri{background:#f2b632;color:#1b2430;border-color:#f2b632}.fsq-bar .msg{font-size:13px;opacity:.85;flex-basis:100%}'+
+ '.fsq-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--ink,#11293a);color:var(--paper,#f3f6f4)}'+
+ '.fsq-bar b{flex:1 1 180px;font-size:16px}.fsq-bar button,.fsq-bar select{font:600 14px system-ui,sans-serif;min-height:42px;padding:6px 12px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}'+
+ '.fsq-bar select option{color:#11293a;background:#fff}.fsq-bar button.pri{background:var(--magenta,#b0206f);color:var(--on-accent,#fff);border-color:var(--magenta,#b0206f)}.fsq-bar .msg{font-size:13px;opacity:.85;flex-basis:100%}'+
  '.fsq-scroll{flex:1;overflow:auto;padding:14px;-webkit-user-select:text;user-select:text}'+
  '.fsq{background:#fff;max-width:1060px;margin:0 auto;padding:22px 26px;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.15);outline:none;-webkit-user-select:text;user-select:text}'+
  '.fsq *{-webkit-user-select:text;user-select:text}'+
- '.fsq h1{font-size:22px;margin:0 0 2px}.fsq .fsq-sub{margin:0 0 12px;color:#55606d}.fsq h2{font-size:17px;margin:20px 0 6px;padding:5px 8px;background:#eef3f8;border-left:5px solid #2b7de0}'+
+ '.fsq h1{font-size:22px;margin:0 0 2px}.fsq .fsq-sub{margin:0 0 12px;color:#55606d}.fsq h2{font-size:17px;margin:20px 0 6px;padding:5px 8px;background:#eef3f8;border-left:5px solid #11293a}'+
  '.fsq h2 small{font-weight:400;color:#55606d}.fsq table{border-collapse:collapse;width:100%;margin:6px 0 10px;table-layout:fixed}'+
  '.fsq th,.fsq td{border:1px solid #9aa7b5;padding:5px 7px;vertical-align:top;text-align:left;font-size:13.5px;word-wrap:break-word}'+
  '.fsq th{background:#f1f4f8}.fsq th small{font-weight:400}.fsq .fsq-chap th{width:24%}.fsq ul{margin:0;padding-left:18px}.fsq li{margin:1px 0}'+
@@ -87,7 +87,7 @@ SEQ.save=async function(blob,fn,msg){
   catch(e){msg('Téléchargement impossible dans cette vue.');}
 };
 /* Export vers Fiche-sequence-NC.html (Poste de pilotage) : {app:'fiche-sequence-nc',fiches:{id:fiche},seances:{}} —
-   même forme que son propre export ; le cahier journal de classe sait aussi le lire (Réglages ▸ 📄). */
+   même forme que son propre export ; le cahier journal de classe sait aussi le lire (Réglages ▸ ). */
 function fnTxt(h){var d=document.createElement('div');d.innerHTML=Array.isArray(h)?h.join('<br>'):String(h==null?'':h);
   d.querySelectorAll('br,li,p,tr,div').forEach(function(e){e.insertAdjacentText('afterend','\n');});
   return d.textContent.replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();}
@@ -117,7 +117,7 @@ SEQ.open=function(){
   if(document.fullscreenElement&&document.exitFullscreen)try{document.exitFullscreen();}catch(e){}
   var ov=document.createElement('div');ov.className='fsq-ov';
   var os=(SEQ.options?SEQ.options.apply(null,args):[]).map(function(o){return '<select data-k="'+o.k+'" title="'+o.label+'">'+o.vals.map(function(v){return '<option value="'+v[0]+'"'+(String(opt[o.k]==null?o.def:opt[o.k])==String(v[0])?' selected':'')+'>'+v[1]+'</option>';}).join('')+'</select>';}).join('');
-  ov.innerHTML='<div class="fsq-bar"><b>📋 Fiche séquence</b>'+os+(window.claude?'':'<button data-b="print" class="pri">🖨 Imprimer / PDF</button>')+(SEQ.pdf&&window.claude?'<button data-b="pdf" class="pri">⬇ PDF</button>':'')+'<button data-b="word">⬇ Word (modifiable)</button><button data-b="fnc" title="Fichier .json à importer dans Fiche séquence / séance NC (Poste de pilotage) ou dans le cahier journal">⬇ Fiche-sequence-NC</button><button data-b="x" aria-label="Fermer">✕ Fermer</button><span class="msg">Le texte est modifiable : touchez une case pour l’adapter à votre classe. Word reprend vos modifications ; le PDF est la version standard.</span></div><div class="fsq-scroll"><div class="fsq" contenteditable="true" spellcheck="false"></div></div>';
+  ov.innerHTML='<div class="fsq-bar"><b>Fiche séquence</b>'+os+(window.claude?'':'<button data-b="print" class="pri">Imprimer / PDF</button>')+(SEQ.pdf&&window.claude?'<button data-b="pdf" class="pri">⬇ PDF</button>':'')+'<button data-b="word">⬇ Word (modifiable)</button><button data-b="fnc" title="Fichier .json à importer dans Fiche séquence / séance NC (Poste de pilotage) ou dans le cahier journal">⬇ Fiche-sequence-NC</button><button data-b="x" aria-label="Fermer">✕ Fermer</button><span class="msg">Le texte est modifiable : touchez une case pour l’adapter à votre classe. Word reprend vos modifications ; le PDF est la version standard.</span></div><div class="fsq-scroll"><div class="fsq" contenteditable="true" spellcheck="false"></div></div>';
   document.body.appendChild(ov);document.body.classList.add('fsq-on');
   var box=ov.querySelector('.fsq'),msgEl=ov.querySelector('.msg'),F;
   function msg(t){msgEl.textContent=t;}
@@ -210,7 +210,7 @@ SEQ.build=function(opt){
   S.push({titre:'Structurer : la carte, la frise, la leçon',sup:'Activités : Placer les noms · Où est… ? · Remettre dans l’ordre',
    objop:'Replacer les lieux et les étapes du chapitre, puis rédiger la leçon.',
    objlang:'Employer à l’écrit : '+(mots.join(', ')||'le lexique du chapitre')+'.',
-   materiel:['Activités de l’atlas au TBI ou sur tablettes','Fiche élève « J’entoure, je colorie » (en annexe de cette fiche : images à entourer, code couleur, carte de fin de chapitre) ; la même activité se fait au doigt dans l’atlas (✏️)','Cahier'],
+   materiel:['Activités de l’atlas au TBI ou sur tablettes','Fiche élève « J’entoure, je colorie » (en annexe de cette fiche : images à entourer, code couleur, carte de fin de chapitre) ; la même activité se fait au doigt dans l’atlas ()','Cahier'],
    crit:'Lieux bien placés, étapes dans l’ordre, leçon copiée sans erreur sur les mots du chapitre.',
    phases:ph([
     ['A',5,'Fait redire la réponse à la question de l’enquête. Annonce : « On range ce qu’on a appris sur la carte, sur la frise et dans la leçon. »','Rappellent la conclusion.','Collectif',''],
@@ -277,7 +277,7 @@ function hook(){
   var sec=document.querySelector('.drawer [data-sec="fiche"]');
   if(sec&&!sec.querySelector('[data-seq]')){
     var b=document.createElement('button');b.type='button';b.className='tile wide';b.setAttribute('data-seq','1');
-    b.innerHTML='<span class="ti" aria-hidden="true">📋</span><b>Fiche séquence du chapitre</b><small>5 séances détaillées (trame DENC), modifiable, à imprimer ou en Word.</small>';
+    b.innerHTML='<span class="ti" aria-hidden="true"></span><b>Fiche séquence du chapitre</b><small>5 séances détaillées (trame DENC), modifiable, à imprimer ou en Word.</small>';
     b.style.cssText='width:100%;margin:0 0 10px';b.addEventListener('click',function(){SEQ.open();});sec.insertBefore(b,sec.firstChild);
   }
 }
