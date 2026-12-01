@@ -202,7 +202,7 @@ caledonie:[
  '🌲 Quelques jours après, elle fait pareil à l’*île des Pins*.',
  '⚓ La France crée une capitale : *Port-de-France*. Elle s’appellera *Nouméa*.',
  '🏝️ En *1864*, les *îles Loyauté* deviennent aussi françaises.',
- '❓ La France veut un *port* dans le Pacifique et un endroit pour envoyer ses *prisonniers*.'],
+ '❓ La France veut un *port* pour ses navires dans le Pacifique, face aux Anglais. Le *bagne* ne viendra que dix ans plus tard, en *1863*.'],
 ['⛓️ En *1864*, les premiers *bagnards* (des prisonniers) arrivent à Nouméa.',
  '🏝️ À l’*île Nou*, les bagnards construisent les *routes* et les bâtiments.',
  '✊ D’autres prisonniers arrivent de Paris, comme *Louise Michel*. On les appelle les *déportés*.',

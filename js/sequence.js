@@ -154,8 +154,13 @@ var DK={img:'image',txt:'texte',map:'carte',tab:'tableau',frise:'frise',entoure:
 var QK={qcm:'QCM',vf:'vrai/faux',ordre:'remise en ordre',trou:'texte à trous',relie:'relier',libre:'réponse rédigée',entoure:'entourer sur la carte',colorie:'colorier'};
 function q(s){return '« '+s+' »';}
 function clean(s){return String(s||'').replace(/[\[\]*]/g,'').replace(/^[^A-Za-zÀ-ÿ0-9«]+/,'');}
-function docT(d){var im=d.k=='img'&&window.IMG&&IMG[d.id];return (DK[d.k]||d.k)+' '+q(d.t||d.cap||(im&&im.c)||'de fin de chapitre');}
-function docs(p){return [].concat(p.d||[]).map(docT).join(' ; ');}
+var ART={img:'l’image',txt:'le texte',map:'la carte',tab:'le tableau',frise:'la frise',entoure:'la carte à entourer',colorie:'la carte à colorier'};
+function et(a){a=a.filter(Boolean);return a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a.join('');}
+function docT(d){var im=d.k=='img'&&window.IMG&&IMG[d.id],t=d.t||d.cap||(im&&im.c);return (ART[d.k]||d.k)+(t?' '+q(t):d.k=='map'?' de fin de chapitre':'');}
+function docs(p){return et([].concat(p.d||[]).map(docT));}
+/* chaque séance dure 45 min : on ajuste les phases au prorata (la plus longue absorbe l'arrondi) */
+function fit45(S){S.forEach(function(s){var t=s.phases.reduce(function(a,p){return a+p.d;},0);if(!t||t===45)return;var big=s.phases[0];
+  s.phases.forEach(function(p){p.d=Math.max(2,Math.round(p.d*45/t));if(p.d>big.d)big=p;});big.d+=45-s.phases.reduce(function(a,p){return a+p.d;},0);});return S;}
 function qk(l){var o={};(l||[]).forEach(function(x){o[QK[x.k]||x.k]=1;});return Object.keys(o).join(', ');}
 function qs(l){return (l||[]).map(function(x){return clean(x.q);}).join(' / ');}
 SEQ.options=function(){var V=api.vol(),col=/^<p><b>Collège/.test(V.info||'');return [{k:'lv',label:'Niveau',def:col?'c':'p',vals:[['p','École primaire (CM1-CM2)'],['c','Collège']]}];};
@@ -170,6 +175,7 @@ SEQ.build=function(opt){
   var prev=ci>0?CHS[ci-1]:null,leg=(ch.legend||[]).map(function(l){return l[1];});
   var lieux=(ch.labels||[]).map(function(l){return l.text;}).filter(function(x,i,t){return typeof x=='string'&&/^[A-ZÀ-ÖØ-Þ]/.test(x)&&!/^(Homo |Néandert|Dénisov|Loi |Accords|Près |À |Au |Aux )/.test(x)&&t.indexOf(x)==i;}).slice(0,8);
   var pg=E?E.pg:[],Q=function(p){return pr?p.p:p.c;},half=Math.ceil(pg.length/2),G=[pg.slice(0,half),pg.slice(half)];
+  var dts=eras.filter(function(e){return /\d{3,4}/.test(e);}),dks=E?Object.keys(pg.reduce(function(o,p){[].concat(p.d||[]).forEach(function(d){o[DK[d.k]||d.k]=1;});return o;},{})):[];
   var lvTxt=pr?'niveau « École primaire »':'niveau « Collège »',dos='Dossier d’enquête à imprimer : '+V.id+'-'+nn+' (PDF ou Word) — pièces, cahier '+(pr?'primaire':'collège')+', corrigé';
   var S=[];
   /* S1 — carte animée */
@@ -189,7 +195,7 @@ SEQ.build=function(opt){
   if(E)G.forEach(function(g,gi){
    var o=gi?half:0,last=gi==1;
    S.push({titre:'Enquêter sur documents ('+(gi+1)+'/2)',sup:'Mode enquête, pages '+(o+1)+' à '+(o+g.length)+' · dossier PDF / Word',
-    objop:'Prélever des informations dans '+g.map(function(p){return docs(p);}).join(' ; ')+'.',
+    objop:'Prélever des informations dans '+et(g.map(docs))+'.',
     objlang:'Présenter un document (nature, auteur, date) et justifier une réponse en le citant.',
     materiel:['Mode enquête de l’atlas ('+lvTxt+')',dos],
     crit:g.map(function(p){return p.i;}),
@@ -207,54 +213,59 @@ SEQ.build=function(opt){
     trace:last?E.f.r:'Nos premiers indices : '+g.map(function(p){return p.i;}).join(' ')});
   });
   /* S4 — structurer */
-  S.push({titre:'Structurer : la carte, la frise, la leçon',sup:'Activités : Placer les noms · Où est… ? · Remettre dans l’ordre',
+  var rt=(ch.routes||[]).some(function(r){return !r.nohead&&r.pts&&r.pts.length>5;}),J2=geo?'Lieu mystère':'Chrono-défi';
+  S.push({titre:'Structurer : la carte, la frise, la leçon',sup:'Jeux : Géo-défi · '+J2+(rt?' · Trace la route':'')+' · exercices rapides',
    objop:'Replacer les lieux et les étapes du chapitre, puis rédiger la leçon.',
    objlang:'Employer à l’écrit : '+(mots.join(', ')||'le lexique du chapitre')+'.',
-   materiel:['Activités de l’atlas au TBI ou sur tablettes','Fiche élève « J’entoure, je colorie » (en annexe de cette fiche : images à entourer, code couleur, carte de fin de chapitre) ; la même activité se fait au doigt dans l’atlas ()','Cahier'],
+   materiel:['Écran « Jeux » de l’atlas : au TBI en équipes (réglage « Ce chapitre », 2 à 4 équipes) ou sur tablettes (« Un élève »)','Fiche élève « J’entoure, je colorie » (en annexe : images à entourer, code couleur, carte de fin de chapitre) ; la même activité se fait au doigt dans l’atlas (Jeux, exercices rapides)','Cahier'],
    crit:'Lieux bien placés, étapes dans l’ordre, leçon copiée sans erreur sur les mots du chapitre.',
    phases:ph([
     ['A',5,'Fait redire la réponse à la question de l’enquête. Annonce : « On range ce qu’on a appris sur la carte, sur la frise et dans la leçon. »','Rappellent la conclusion.','Collectif',''],
-    ['C',17,'Lance « Placer les noms » puis « Remettre dans l’ordre ». Sur la carte papier : fait entourer '+(lieux.length?lieux.slice(0,3).join(', '):'les lieux du chapitre')+(leg.length?' et colorier la légende ('+leg.slice(0,4).join(', ')+')':'')+'.','Placent les noms au doigt, ordonnent les étapes, entourent et colorient sur leur carte.','Ateliers tournants : TBI / tablettes / carte papier','Moins de noms à placer ; carte déjà partiellement légendée ; « Où est… ? » en défi pour les plus rapides.'],
+    ['C',17,'Au TBI, en équipes : « Géo-défi » sur les lieux du chapitre'+(rt?', puis « Trace la route » pour refaire le trajet au doigt':'')+(geo?' ; « Lieu mystère » pour reconnaître les lieux sur une vue très serrée':' ; « Chrono-défi » pour ranger les événements sur la frise')+'. Sur la carte papier : fait entourer '+(lieux.length?lieux.slice(0,3).join(', '):'les lieux du chapitre')+(leg.length?' et colorier la légende ('+leg.slice(0,4).join(', ')+')':'')+'.','Jouent en équipes au TBI (un élève par équipe au tableau, les autres conseillent), entourent et colorient sur leur carte.','Ateliers tournants : TBI en équipes / tablettes / carte papier','« Placer les noms » (exercices rapides) avec les points visibles ; carte déjà partiellement légendée ; « Lieu mystère » en défi pour les plus rapides.'],
     ['D',8,'Corrige la carte au TBI (carte de fin de chapitre).','Comparent, corrigent en vert.','Collectif',''],
     ['E',13,'Construit la leçon avec la classe à partir du récit de l’atlas, la fait copier avec les mots et leur définition.','Dictent, copient, collent la carte.','Collectif puis individuel','Leçon du « Texte facile », à trous ou photocopiée.'],
     ['M',2,'« Qu’est-ce que je dois savoir refaire seul ? »','Répondent à l’oral.','Collectif','']]),
    trace:(fac.length?fac.map(clean).join(' '):recit.join(' '))});
   /* S5 — évaluer */
-  S.push({titre:'Évaluer et prolonger',sup:'Quiz du chapitre · pièce en plus du dossier',
+  S.push({titre:'Évaluer et prolonger',sup:'Quiz du chapitre · pièce en plus du dossier · jeu de révision',
    objop:'Répondre seul aux questions du chapitre et lire un document nouveau.',
    objlang:'Répondre par une phrase complète.',
-   materiel:['Quiz noté de l’atlas (tablette) ou questions sur feuille','« Pièce en plus » du dossier d’enquête'],
-   crit:'Au moins '+Math.max(2,Math.ceil((ch.q||[]).length*0.7))+' réponses justes sur '+(ch.q||[]).length+' ; une information exacte tirée du document nouveau.',
+   materiel:['Quiz de l’atlas (Jeux, exercices rapides) sur tablette, ou questions sur feuille','« Pièce en plus » du dossier d’enquête','En fin de volet : « La grande traversée » ou « Qui suis-je ? » (Jeux, réglage « Tout le volet ») pour réviser en classe entière'],
+   crit:(function(){var n=(ch.q||[]).length,k=n<=1?n:n<=3?n-1:Math.ceil(n*0.7);return n?'Au moins '+k+' réponse'+(k>1?'s':'')+' juste'+(k>1?'s':'')+' sur '+n+' ; une information exacte tirée du document nouveau.':'Une information exacte tirée du document nouveau.';})(),
    phases:ph([
     ['A',5,'Fait relire la leçon une minute, cahier fermé ensuite.','Relisent, se questionnent à deux.','Binômes',''],
     ['V',22,'Fait passer l’évaluation : '+(ch.q||[]).map(function(x){return x[0];}).join(' / ')+' Puis la « pièce en plus » du dossier, avec sa question.','Répondent seuls.','Individuel','Quiz à choix sur tablette ; questions lues par l’adulte ; temps majoré.'],
     ['D',12,'Corrige avec la carte animée : chaque réponse est montrée sur la carte.','Corrigent en vert.','Collectif, TBI',''],
-    ['E',6,ci<CHS.length-1?'Ouvre sur le chapitre suivant : '+q(CHS[ci+1].short)+'.':'Fait relier ce chapitre aux précédents du volet.','Font des hypothèses sur la suite.','Collectif',''],
+    ['E',6,ci<CHS.length-1?'Ouvre sur le chapitre suivant : '+q(CHS[ci+1].short)+'.':'Fait relier ce chapitre aux précédents du volet ; révision de tout le volet avec « La grande traversée » (jeu coopératif).',ci<CHS.length-1?'Font des hypothèses sur la suite.':'Répondent ensemble pour faire avancer la pirogue de la classe.','Collectif',''],
     ['M',3,'« Qu’est-ce qui a été facile ? difficile ? Comment ai-je appris ma leçon ? »','Remplissent le bilan.','Individuel','']]),
    trace:''});
-  return {titre:ch.short+(ch.dates?' ('+ch.dates+')':''),disc:disc,cycle:pr?'Cycle 3':'Collège',niveau:pr?'CM1 – CM2':(V.id=='decouvertes'?'5e':V.id=='monde'?'6e':'6e – 5e'),periode:'',nb:'',
-   duree:S.length+' séances de 45 à 50 min',domaine:emc?'Enseignement moral et civique':'Histoire et géographie',composante:disc+' — '+V.title,
+  return {titre:ch.short+(ch.dates?' ('+ch.dates+')':''),disc:disc,cycle:pr?'Cycle 3':'Collège',niveau:pr?'CM1 – CM2':(V.id=='decouvertes'?'5e':V.id=='monde'?'6e':'6e – 5e'),periode:'Période '+(1+Math.floor(ci*5/CHS.length))+' sur 5 (proposition, à adapter)',nb:'',
+   duree:S.length+' séances de 45 min',domaine:emc?'Enseignement moral et civique':'Histoire et géographie',composante:disc+' — '+V.title,
    socle:['Domaine 5 — Les représentations du monde et l’activité humaine','Domaine 1 — Les langages pour penser et communiquer','Domaine 2 — Les méthodes et outils pour apprendre'].concat(emc?['Domaine 3 — La formation de la personne et du citoyen']:[]),
    comp:emc?['Respecter autrui ; acquérir et partager les valeurs de la République','Construire une culture civique','Comprendre un document, argumenter, débattre']
-    :['Se repérer dans le temps : construire des repères historiques','Se repérer dans l’espace : construire des repères géographiques','Comprendre un document (nature, auteur, date, sens)','Raisonner, justifier une démarche et les choix effectués','Pratiquer différents langages : récit, carte, frise, tableau','S’informer dans le monde du numérique'],
-   attendus:prog,connaissances:recit,
+    :[geo?'Se repérer dans l’espace : nommer, localiser et caractériser '+(lieux.length?et(lieux.slice(0,4)):'les lieux du chapitre'):'Se repérer dans le temps : situer '+(ch.dates?q(ch.dates):'la période')+' sur la frise et ordonner les étapes du chapitre',
+      geo?'Comprendre un espace : lire la carte, sa légende et son échelle':(lieux.length?'Se repérer dans l’espace : localiser '+et(lieux.slice(0,4)):'Se repérer dans l’espace : lire une carte et sa légende'),
+      E?'Comprendre un document : '+et(dks)+' (nature, auteur, date, ce qu’il montre)':'Comprendre un document : la carte animée et son récit',
+      E?'Raisonner, justifier : confirmer ou écarter une hypothèse en citant un document':'Raisonner : expliquer un changement ou une cause',
+      'Pratiquer différents langages : récit oral, carte'+(geo?', croquis':', frise')+(mots.length?', vocabulaire ('+mots.slice(0,3).join(', ')+')':'')],
+   attendus:prog,connaissances:[geo&&!dts.length?null:'Repères de temps : '+(dts.length?dts.join(' ; '):ch.dates||'la période du chapitre')+'.',lieux.length?'Repères d’espace : '+et(lieux)+'.':null,mots.length?'Notions : '+(ch.mots||[]).map(function(m){return m[0]+' ('+String(m[1]).replace(/\.$/,'').toLowerCase()+')';}).join(' ; ')+'.':null,E?'Ce que l’enquête établit : '+clean(E.f.r):null].filter(Boolean),
    objectif:(E?'Répondre à la question '+q(E.q)+' ':'Comprendre '+q(ch.short)+' ')+'à partir d’une carte animée et d’un dossier de documents ; retenir les repères ('+(ch.dates||'période')+(lieux.length?' ; '+lieux.slice(0,4).join(', '):'')+').',
    objlang:'Raconter, présenter un document, justifier en citant ; lexique du chapitre.',
    lexique:(ch.mots||[]).map(function(m){return '<b>'+m[0]+'</b> : '+m[1];}),
    prerequis:prev?'Chapitre précédent : '+q(prev.short)+'. Savoir lire une frise et la légende d’une carte.':'Savoir lire une frise et la légende d’une carte.',
-   materiel:['Atlas historique du Pacifique (TBI, tablettes) : carte animée, activités, mode enquête',dos,'Frise de la classe, carte murale, cahier'],
+   materiel:['Atlas historique du Pacifique (TBI, tablettes) : carte animée, jeux en équipes, mode enquête',dos,'Frise de la classe, carte murale, cahier'],
    croisements:['Français : lecture documentaire, récit oral et écrit, lexique',geo?'Histoire : situer les faits dans le temps':'Géographie : localiser, lire une carte et sa légende','Mathématiques : lire un tableau, calculer une durée'],
    demarche:'Démarche d’enquête : déclencheur et hypothèses, carte animée, étude de documents de natures variées, mise en commun, structuration (carte, frise, leçon), évaluation.',
    criteres:(E?pg.map(function(p){return p.i;}):[]).concat(mots.length?['Il emploie à bon escient : '+mots.join(', ')+'.']:[]),
    obstacles:(E?E.h.slice(1).map(function(h){return 'Représentation initiale possible : '+q(h);}):[]).concat(['Confusion entre la date d’un document et la date des faits qu’il montre.','Lecture de la carte : échelle, sens des flèches, tracés schématiques (à dire aux élèves).','Durées longues : s’appuyer sur la frise à chaque séance.']),
-   diff:['« Texte facile », « Gros texte », « Lire à voix haute », « Pause à chaque étape »','Enquête et cahiers à deux niveaux (primaire / collège)','Activités au doigt (TBI, tablette) pour les élèves gênés par l’écrit','Travail en binôme ; un adulte auprès du groupe le plus fragile pendant l’enquête'],
-   nc:'',biblio:['Atlas historique du Pacifique, volet '+q(V.title)+', chapitre '+(ci+1)+' (Nicolas Bouza)'].concat(ch.wiki?['Pour le maître : '+[].concat(ch.wiki).map(function(w){return typeof w=='string'?w:(w[0]||w.t||'');}).join(', ')]:[]).concat((ch.src||[]).map(function(x){return 'Source : '+x[0]+' — '+x[1];})),
+   diff:['« Texte facile », « Gros texte », « Lire à voix haute », « Pause à chaque étape »','Enquête et cahiers à deux niveaux (primaire / collège)','Jeux et exercices au doigt (TBI, tablette) pour les élèves gênés par l’écrit','Travail en binôme ; un adulte auprès du groupe le plus fragile pendant l’enquête'],
+   nc:'',biblio:['Atlas historique du Pacifique, volet '+q(V.title)+', chapitre '+(ci+1)+' (Nicolas Bouza)'].concat(ch.wiki?['Pour approfondir (articles Wikipédia) : '+[].concat(ch.wiki).map(function(w){return typeof w=='string'?w:(w[0]||w.t||'');}).join(', ')]:[]).concat((ch.src||[]).map(function(x){return 'Source : '+x[0]+' — '+x[1];})),
    trace:'<p>'+(fac.length&&pr?fac.map(clean).join(' '):recit.join(' '))+'</p>'+(mots.length?'<p><b>Mots à connaître :</b> '+mots.join(', ')+'.</p>':'')+(E?'<p><b>Réponse à notre question :</b> '+E.f.r+'</p>':''),
    evaluation:['Formative : carnet d’indices de l’enquête, carte légendée.','Sommative (séance '+S.length+') — questions et réponses attendues :'].concat((ch.q||[]).map(function(x){return x[0]+' → <i>'+x[1]+'</i>';})),
    pied:'Fiche générée par l’Atlas historique du Pacifique à partir du chapitre. Trame des fiches séance de la DENC (phases '+(emc?'EMC':'Histoire-Géographie')+'). Compétences et repères à vérifier dans le référentiel LSU avant saisie.',
    prolong:(function(){var P=PLUS[V.id]||PLUS0;return [['Variantes de la séquence et des séances',SEQ.variantes()],['Autres façons de travailler la notion',P.m],['Sortie ou rencontre possible',P.s],['Arts plastiques, histoire des arts',P.a],['Lecture-compréhension (français)','Fiche élève en annexe : le récit du chapitre et ses questions, à mener en séance de lecture (repérer les informations, justifier en citant le texte). Version courte : option « Texte facile » de l’atlas.']];})(),
    annexe:(window.EXOS?EXOS.sheet(V.id+'-'+ci,EXOS.mapTask?EXOS.mapTask():null):'')+SEQ.lecture(ch.short+(ch.dates?' ('+ch.dates+')':''),'<p>'+recit.join('</p><p>')+'</p>',(ch.q||[]).map(function(x){return [x[0],x[1]];}),'Récit de l’Atlas historique du Pacifique.'),
-   seances:S};
+   seances:fit45(S)};
 };
 var PLUS={
  monde:{s:['Pétroglyphes ou abri sous roche proche, avec une personne-ressource','Musée de Nouvelle-Calédonie (Nouméa), selon son ouverture','Fouille simulée dans le bac à sable de l’école'],a:['Peinture pariétale à l’ocre et au charbon sur papier kraft froissé','Mains négatives soufflées','Modelage d’une statuette'],m:['Frise géante dans le couloir, une feuille par chapitre','Planisphère au sol : les élèves marchent les migrations','Exposé « un fossile, une carte d’identité »']},
