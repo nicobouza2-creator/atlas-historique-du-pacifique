@@ -110,3 +110,11 @@ Vérifié le 16/11/2026 : le générateur reproduit les dossiers publiés ; seul
 
 ## Contrôle légende / image (19/11/2026)
 `D3=<d3.min.js> OUT=leg-ecole.json python3 tests/run.py '' tests/legende_controle.js` (idem `PAGE=college.html`, `leg-college.json`), puis `node tests/legende_rapport.js <dépôt> leg-ecole.json leg-college.json` : légendes sans zone/tracé/symbole de cette couleur, et couleurs ou symboles dessinés sans légende. Tri à vérifier à l'œil (`snapDoc` donne la planche) : les repères « gold » et les sprites ne sont pas des couleurs de zone.
+
+## Atlas de géographie (`geographie.html`, 01/12/2026)
+- Même moteur, autres volets : `python3 outils/geographie.py` fabrique `geographie.html` (liste `VOLETS`, `SANS_DOSSIER`). Ne pas modifier `geographie.html` à la main. Pré-script : `window.ATLAS_GEO`, `window.ATLAS_TITRE` (lu par `auteur.js`, `engine.js`, `sequence.js`).
+- Volet pilote `lieux` (CM1, thème 1) : `js/v-lieux.js`, `js/enq-lieux.js`, `js/d-lieux.js` (mode facile, quiz, galerie, et `EXOS.data['lieux-N']`). Le chapitre 1 lit la commune choisie (`localStorage` « geo-commune »).
+- `js/g-communes.js` (`window.GCOM`) : `python3 outils/geo/georep.py limites_terrestres 0 0.004` puis `python3 outils/geo/communes_js.py js/g-communes.js` (populations 2025 dans `outils/geo/pop2025.py`, somme = 264 596).
+- `js/g-prog.js` (`window.GEOPROG`) : toutes les notions, cycle 2 à 3e, statut et liens ; `SUITE` = ordre du chantier. `js/g-espace.js` : Espace géo (programmes, Ma commune, jeu de la carte, suite) ; `window.GCOMEX[nom]` = exemples précis par commune (à venir).
+- Fiches séquences : `PAGE=geographie.html D3=… python3 outils/seq_pdf.py <dépôt> lieux geonc nickel mondial`. Dossiers : `PAGE=geographie.html python3 outils/export.py <dépôt> lieux`, puis `gen_build.py lieux` et `gen_docx.py lieux` (volets `GEO`, préfixe `LI`).
+- Artefact : `TERSER=… python3 outils/artefact_geo.py <dépôt> <sortie>` (279 fichiers, ~94 Mo : publier en 3 fois, ≤ 256 fichiers et ≤ 64 Mo par appel), capacité `downloads`.
