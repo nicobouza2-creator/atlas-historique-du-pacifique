@@ -349,14 +349,14 @@
     function v() {
         var e = p(), t = c.filter(function(e) {
             return e[0] === s.tab;
-        })[0] || c[0], o = "<b>🎓 Espace collège</b>" + c.map(function(e) {
+        })[0] || c[0], o = "<b>Espace collège</b>" + c.map(function(e) {
             return '<button type="button" data-tab="' + e[0] + '" aria-pressed="' + (e[0] === t[0]) + '">' + e[1] + "</button>";
         }).join("");
         ("fiche" === t[0] || "seq" === t[0]) && P().length > 1 && (o += '<select data-vid aria-label="Séquence">' + P().map(function(t) {
             return '<option value="' + t.id + '"' + (t.id === e.id ? " selected" : "") + ">" + u(t.title) + "</option>";
         }).join("") + "</select>"), "fiche" === t[0] && (o += '<select data-ci aria-label="Séance">' + e.chapters.map(function(e, t) {
             return '<option value="' + t + '"' + (t === s.ci ? " selected" : "") + ">" + (t + 1) + ". " + u(e.short) + "</option>";
-        }).join("") + "</select>"), o += (("fiche" === t[0] || "seq" === t[0]) && !window.COLLEGE.SEQC[e.id].nopdf ? '<button type="button" data-b="pdf" title="Version d’origine, sans vos modifications">⬇ PDF</button>' : "") + '<button type="button" data-b="word" title="Avec vos modifications">⬇ Word</button>' + (window.claude ? "" : '<button type="button" data-b="print">🖨 Imprimer</button>') + '<button type="button" data-b="x" aria-label="Fermer">✕ Fermer</button><span class="msg" aria-live="polite"></span>', 
+        }).join("") + "</select>"), o += (("fiche" === t[0] || "seq" === t[0]) && !window.COLLEGE.SEQC[e.id].nopdf ? '<button type="button" data-b="pdf" title="Version d’origine, sans vos modifications">⬇ PDF</button>' : "") + '<button type="button" data-b="word" title="Avec vos modifications">⬇ Word</button>' + (window.claude ? "" : '<button type="button" data-b="print">Imprimer</button>') + '<button type="button" data-b="x" aria-label="Fermer">✕ Fermer</button><span class="msg" aria-live="polite"></span>', 
         a.querySelector(".col-bar").innerHTML = o;
         var i = a.querySelector(".col-sheet");
         i.innerHTML = t[2]() + (window.ATLAS_AUTEUR ? window.ATLAS_AUTEUR.html : ""), i.contentEditable = "fiche" === t[0] || "seq" === t[0] ? "true" : "false", 
@@ -428,7 +428,7 @@
         var t = document.getElementById("tabs");
         if (t && !document.getElementById("colHome")) {
             var i = document.createElement("button");
-            i.type = "button", i.id = "colHome", i.className = "col-home", i.innerHTML = '<span class="ic" aria-hidden="true">🎓</span><span><b>Espace collège</b><small>Programmes adaptés 6e-3e et ce que les atlas couvrent · fiche séance à la trame officielle · séquence et évaluation · suite du chantier</small></span>', 
+            i.type = "button", i.id = "colHome", i.className = "col-home", i.innerHTML = '<span class="ic" aria-hidden="true"></span><span><b>Espace collège</b><small>Programmes adaptés 6e-3e et ce que les atlas couvrent · fiche séance à la trame officielle · séquence et évaluation · suite du chantier</small></span>', 
             i.addEventListener("click", function() {
                 x("prog");
             }), t.parentNode.insertBefore(i, t.nextSibling);
@@ -436,7 +436,7 @@
         var n = document.querySelector(".drawer section[data-sec=fiche]");
         if (n && !document.getElementById("colFiche")) {
             var a = document.createElement("button");
-            a.type = "button", a.id = "colFiche", a.className = "tile wide", a.innerHTML = '<span class="ti" aria-hidden="true">🎓</span><b>Fiche séance (collège)</b><small>Trame officielle : problématique, notions, compétences, déroulé. Modifiable, export Word.</small>', 
+            a.type = "button", a.id = "colFiche", a.className = "tile wide", a.innerHTML = '<span class="ti" aria-hidden="true"></span><b>Fiche séance (collège)</b><small>Trame officielle : problématique, notions, compétences, déroulé. Modifiable, export Word.</small>', 
             a.addEventListener("click", function() {
                 var t = o.vol();
                 x("fiche", t && e.SEQC[t.id] ? o.ci() : 0);

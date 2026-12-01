@@ -14,13 +14,14 @@ var cote=/github\.io$/.test(h)||location.protocol==='file:'||/^(localhost|127\.)
 var T=[['index.html','https://claude.ai/artifact/1v3RsmHASiQxNK43ve5bN1','Atlas du Pacifique','école primaire',!col],
        ['college.html','https://claude.ai/artifact/EzMc6cKW4aYizEdYC8JxWe','Atlas d’histoire','collège',col]];
 var css=document.createElement('style');
-css.textContent='.pas{display:flex;gap:8px;flex-wrap:wrap}'+
+css.textContent='.pas{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pas .pas-k{all:unset;font:600 14px var(--font-body);color:var(--muted);margin-right:4px}'+
  '.pas a,.pas span{display:inline-flex;flex-direction:column;gap:2px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);font:600 15px/1.2 var(--font-body);color:var(--muted);text-decoration:none;background:var(--panel)}'+
  '.pas small{font-weight:400;font-size:12px}'+
  '.pas span{color:var(--bg);background:var(--gold);border-color:var(--gold)}'+
  '.pas a:hover,.pas a:focus-visible{color:var(--ink);border-color:var(--gold);outline:none}';
 document.head.appendChild(css);
-var nav=document.createElement('nav');nav.className='pas';nav.setAttribute('aria-label','Choisir un atlas');
+var nav=document.createElement('nav');nav.className='pas';nav.setAttribute('aria-label','Choisir le niveau');
+var lk=document.createElement('span');lk.className='pas-k';lk.textContent='Niveau';nav.appendChild(lk);
 T.forEach(function(t){
   var e=document.createElement(t[4]?'span':'a');
   if(t[4])e.setAttribute('aria-current','page');
