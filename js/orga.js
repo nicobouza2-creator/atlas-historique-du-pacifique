@@ -8,7 +8,7 @@
 'use strict';
 var A=window.ATLAS;if(!A||!A.api)return;
 var api=A.api,COL=!!window.ATLAS_COLLEGE;
-var DISC={monde:'h',pacifique:'h',decouvertes:'h',caledonie:'h',colonies:'h',guerres:'h',monde45:'h',republique:'h',geonc:'g',nickel:'g',mondial:'g',emc:'e'};
+var DISC={monde:'h',pacifique:'h',decouvertes:'h',caledonie:'h',france:'h',colonies:'h',guerres:'h',monde45:'h',republique:'h',geonc:'g',nickel:'g',mondial:'g',emc:'e'};
 var GRP={h:['Histoire',COL?'le programme du collège, adapté à la Nouvelle-Calédonie':'des premiers humains à la Nouvelle-Calédonie d’aujourd’hui'],
          g:['Géographie','la Nouvelle-Calédonie et le monde'],e:['Enseignement moral et civique','']};
 function $(id){return document.getElementById(id);}

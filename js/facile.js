@@ -194,7 +194,7 @@ caledonie:[
  '🏝️ *Ouvéa*, *Lifou* et *Maré* forment chacune une aire.',
  '🗣️ On parle *28 langues kanak*. On cultive l’*igname* et le *taro*.'],
 ['⛵ En *1774*, *James Cook* arrive à *Balade*. Les Kanak l’accueillent.',
- '⛵ Le Français *d’Entrecasteaux* longe la côte ouest.',
+ '⛵ Le Français *d’Entrecasteaux* longe la côte ouest. En *1827*, *Dumont d’Urville* dessine la carte des *îles Loyauté*.',
  '🪵 Des marchands viennent chercher le *santal*. Ils apportent des fusils… et des *maladies* qui tuent beaucoup de Kanak.',
  '⛪ Des *missionnaires* arrivent : *protestants* aux îles, *catholiques* à Balade.',
  '👀 L’*Angleterre* et la *France* s’intéressent toutes les deux au pays.'],
@@ -234,7 +234,7 @@ caledonie:[
  '⛏️ Le *nickel* se vend très cher. Beaucoup de gens arrivent pour travailler. *Nouméa* grandit.',
  '⚠️ *1984-1988* : certains veulent l’*indépendance*, d’autres veulent *rester dans la France*. Ce sont des années de *violences*.',
  '🤝 *Jean-Marie Tjibaou* et *Jacques Lafleur* se serrent la main : ce sont les *accords*. On crée *3 provinces*.',
- '🗳️ Les habitants votent *3 fois* pour ou contre l’indépendance. Le « non » gagne à chaque fois. Les discussions continuent.',
+ '🗳️ Les habitants votent *3 fois* pour ou contre l’indépendance. Le « non » gagne à chaque fois. En *2026*, les discussions sur l’avenir sont *suspendues*.',
  '👥 Aujourd’hui, la Nouvelle-Calédonie a environ *265 000 habitants*. Beaucoup vivent autour de *Nouméa*.']
 ],
 nickel:[

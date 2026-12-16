@@ -600,7 +600,7 @@ var CH=[
   Ph(44,'Septembre 1787 : le Kamtchatka','La Pérouse confie ses journaux à Barthélemy de Lesseps. Celui-ci traverse toute la Russie pour les rapporter à Versailles : un an de voyage !','fra'),
   Ph(49,'Samoa, puis Botany Bay','Aux Samoa, douze hommes sont tués, dont le commandant de L’Astrolabe. En janvier 1788, La Pérouse arrive en Australie en même temps que les premiers colons anglais. Il y envoie ses dernières lettres.','fra'),
   Ph(60,'1788 : disparus','Il comptait explorer les côtes de la Nouvelle-Calédonie. On ne le reverra jamais. Avant de mourir, Louis XVI aurait demandé : « A-t-on des nouvelles de M. de La Pérouse ? »','fra',true),
-  Ph(67,'Vanikoro','Quarante ans plus tard, on retrouve les épaves aux îles Salomon : les deux frégates se sont brisées sur le récif de Vanikoro. Parti à sa recherche, d’Entrecasteaux a exploré les côtes de la Nouvelle-Calédonie en 1792–1793.','kan')
+  Ph(67,'Vanikoro','Quarante ans plus tard, on retrouve les épaves aux îles Salomon : les deux frégates se sont brisées sur le récif de Vanikoro. En 1828, Dumont d’Urville y remonte des ancres et des canons, puis élève un monument aux disparus. Parti à sa recherche, d’Entrecasteaux a exploré les côtes de la Nouvelle-Calédonie en 1792–1793.','kan')
  ],
  photos:[Sh('louis16',1,9,'tr',2,'contain'),Sh('laperouse',10,17,'tr',2,'contain'),Sh('vanikoro',67,72,'tl',-2,'contain')],
  legend:[['fra','La Pérouse (1785–1788)'],['fra','Dernier trajet, inconnu',true]],

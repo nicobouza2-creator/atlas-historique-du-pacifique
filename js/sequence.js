@@ -149,7 +149,7 @@ var SEQ=window.SEQ,A=window.ATLAS;if(!SEQ||!A||!A.api)return;
 var api=A.api;
 var NH={A:'Mise en situation / déclencheur',C:'Recherche / investigation',D:'Mise en commun',E:'Institutionnalisation / structuration',V:'Évaluation',M:'Bilan métacognitif'};
 var NE={A:'Mise en situation',C:'Recherche',E:'Entraînement et trace écrite',D:'Mise en commun',V:'Évaluation',M:'Bilan métacognitif'};
-var DISC={monde:'Histoire',pacifique:'Histoire',decouvertes:'Histoire',caledonie:'Histoire',geonc:'Géographie',nickel:'Géographie',mondial:'Géographie',emc:'Enseignement moral et civique'};
+var DISC={monde:'Histoire',pacifique:'Histoire',decouvertes:'Histoire',caledonie:'Histoire',france:'Histoire',geonc:'Géographie',nickel:'Géographie',mondial:'Géographie',emc:'Enseignement moral et civique'};
 var DK={img:'image',txt:'texte',map:'carte',tab:'tableau',frise:'frise',entoure:'carte à entourer',colorie:'carte à colorier'};
 var QK={qcm:'QCM',vf:'vrai/faux',ordre:'remise en ordre',trou:'texte à trous',relie:'relier',libre:'réponse rédigée',entoure:'entourer sur la carte',colorie:'colorier'};
 function q(s){return '« '+s+' »';}
@@ -242,7 +242,7 @@ SEQ.build=function(opt){
   return {titre:ch.short+(ch.dates?' ('+ch.dates+')':''),disc:disc,cycle:pr?'Cycle 3':'Collège',niveau:pr?'CM1 – CM2':(V.id=='decouvertes'?'5e':V.id=='monde'?'6e':'6e – 5e'),periode:'Période '+(1+Math.floor(ci*5/CHS.length))+' sur 5 (proposition, à adapter)',nb:'',
    duree:S.length+' séances de 45 min',domaine:emc?'Enseignement moral et civique':'Histoire et géographie',composante:disc+' — '+V.title,
    socle:['Domaine 5 — Les représentations du monde et l’activité humaine','Domaine 1 — Les langages pour penser et communiquer','Domaine 2 — Les méthodes et outils pour apprendre'].concat(emc?['Domaine 3 — La formation de la personne et du citoyen']:[]),
-   comp:emc?['Respecter autrui ; acquérir et partager les valeurs de la République','Construire une culture civique','Comprendre un document, argumenter, débattre']
+   comp:emc?(pr?['La sensibilité : exprimer ce que l’on ressent, se mettre à la place de l’autre','Le droit et la règle : comprendre les règles et les institutions qui organisent la vie commune','Le jugement : argumenter, distinguer un fait d’une opinion, débattre','L’engagement : prendre une responsabilité dans la classe ou l’école']:['Respecter autrui ; acquérir et partager les valeurs de la République','Construire une culture civique','Comprendre un document, argumenter, débattre'])
     :[geo?'Se repérer dans l’espace : nommer, localiser et caractériser '+(lieux.length?et(lieux.slice(0,4)):'les lieux du chapitre'):'Se repérer dans le temps : situer '+(ch.dates?q(ch.dates):'la période')+' sur la frise et ordonner les étapes du chapitre',
       geo?'Comprendre un espace : lire la carte, sa légende et son échelle':(lieux.length?'Se repérer dans l’espace : localiser '+et(lieux.slice(0,4)):'Se repérer dans l’espace : lire une carte et sa légende'),
       E?'Comprendre un document : '+et(dks)+' (nature, auteur, date, ce qu’il montre)':'Comprendre un document : la carte animée et son récit',
