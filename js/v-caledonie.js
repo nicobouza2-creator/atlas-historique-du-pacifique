@@ -62,14 +62,16 @@ var CH=[
  routes:[
   r('eur',2,9,3.2,[[169.6,-19.9],[168.5,-20],[166.6,-19.95],[164.6,-20.1]],{ship:true,sp:'endeavour',straight:true,step:0.2}),
   r('eur',9,13,2.6,[[164.6,-20.1],[165.6,-20.6],[166.8,-21.5],[167.9,-22.3],[168,-23.2]],{ship:true,sp:'endeavour',dash:true,exit:160}),
-  r('fra',12,20,3,[[167.2,-23.3],[166,-22.75],[165,-22],[164,-21.1],[163.4,-20.2],[163.3,-19.3]],{ship:true,sp:'fregate',exit:160}),
+  r('fra',12,17,3,[[167.2,-23.3],[166,-22.75],[165,-22],[164,-21.1],[163.4,-20.2],[163.3,-19.3]],{ship:true,sp:'fregate',exit:160}),
+  r('ott',16,20.5,2.8,[[170.6,-19.4],[168.6,-20.6],[167.7,-20.75],[167.05,-20.4],[166.3,-20.25]],{ship:true,sp:'fregate',dash:true,exit:160}),
   r('epi',21,27,3,[[160.5,-27.5],[164.5,-25],[166.8,-23.3],[167.3,-22.95]],{ship:true,sp:'goelette'}),
   r('mis',31,36,3,[[171.5,-21.7],[169.8,-21.5],[168.5,-21.3],[168.3,-21.45]],{ship:true,sp:'goelette',straight:true,step:0.2}),
   r('cat',36,43,3,[[168.8,-24.8],[168.2,-23.4],[167.6,-22.3],[167,-21.9],[166.3,-21.35],[165.7,-20.85],[165.2,-20.45],[164.85,-20.2]],{ship:true,sp:'troismats',straight:true,step:0.3})
  ],
  labels:[
   L(8,164.5,-20.3,'Balade',{sub:'Cook, septembre 1774',mark:'site',dx:-10,dy:-8,al:'right',gold:true}),
-  L(19,163.9,-21.3,'d’Entrecasteaux',{sub:'1792',nomark:true,dx:-6,al:'right',end:30}),
+  L(15,163.9,-21.3,'d’Entrecasteaux',{sub:'1792',nomark:true,dx:-6,al:'right',end:30}),
+  L(18,167.6,-21.2,'Îles Loyauté',{sub:'Dumont d’Urville, 1827',nomark:true,dx:12,al:'left',end:30}),
   L(22.5,167.48,-22.62,'Île des Pins',{sub:'Kunié · santal, 1841',dx:10,dy:6,al:'left'}),
   L(35,167.95,-21.55,'Maré',{sub:'protestants, 1841',dx:10,dy:10,al:'left'}),
   L(36,167.25,-20.95,'Lifou',{sub:'1842',dy:-14}),
@@ -78,17 +80,17 @@ var CH=[
  pulses:[Pu(8,164.5,-20.3,'#ffd166',true)],
  ph:[
   Ph(0,'4 – 5 septembre 1774','Le navigateur anglais James Cook aperçoit la Grande Terre le 4 septembre ; le 5, il débarque à Balade. Il nomme le pays « New Caledonia ». Les Kanak l’accueillent et échangent avec lui.','eur'),
-  Ph(12,'1792 – 1793','Le Français d’Entrecasteaux, parti à la recherche de La Pérouse, longe la côte ouest, puis séjourne à Balade.','fra'),
+  Ph(12,'1792 – 1827 : des marins français','Le Français d’Entrecasteaux, parti à la recherche de La Pérouse, longe la côte ouest, puis séjourne à Balade (1792 – 1793). En 1827, Dumont d’Urville, sur L’Astrolabe, dessine la première carte précise des îles Loyauté.','fra'),
   Ph(20,'1841 : santaliers et baleiniers','Des marchands viennent chercher le bois de santal, d’abord à l’île des Pins et aux Loyauté. Ils apportent du fer, des tissus, des fusils… et des maladies inconnues, qui tuent beaucoup de Kanak.','epi'),
   Ph(30,'1841 – 1843 : les missionnaires','Des enseignants protestants venus de Polynésie s’installent à Maré, puis à Lifou. En 1843, des pères maristes catholiques fondent une mission à Balade.','mis'),
   Ph(44,'Deux pays se surveillent','Protestants anglais d’un côté, catholiques français de l’autre : l’Angleterre et la France s’intéressent toutes les deux à l’archipel.','eur')
  ],
  photos:[Sh('cook',1,7,'tr',2,'contain'),Sh('hodges',7,12,'bl',-2,'contain'),Sh('baleinier',21,29,'bl',-2),Sh('douarre',37,43,'tr',2,'contain'),Sh('balade1843',44,50,'bl',-2,'contain')],
- legend:[['eur','Cook (1774)'],['fra','d’Entrecasteaux (1792–1793)'],['epi','Santaliers (dès 1841)'],['mis','Protestants (1841)'],['cat','Catholiques (1843)']],
+ legend:[['eur','Cook (1774)'],['fra','d’Entrecasteaux (1792–1793)'],['ott','Dumont d’Urville (1827)'],['epi','Santaliers (dès 1841)'],['mis','Protestants (1841)'],['cat','Catholiques (1843)']],
  mots:[['Santal','Arbre au bois parfumé, vendu très cher en Chine.'],['Missionnaire','Personne envoyée pour faire connaître sa religion.'],['Épidémie','Maladie qui touche beaucoup de personnes en même temps.']],
  q:[['Qui est le premier Européen à aborder en Nouvelle-Calédonie ?','James Cook, à Balade, en septembre 1774.'],['Que viennent chercher les santaliers ?','Du bois de santal, pour le vendre en Chine.'],['Où s’installent les premiers missionnaires ?','Les protestants à Maré et Lifou (1841–1842), les catholiques à Balade (1843).']],
- wiki:['Histoire de la Nouvelle-Calédonie','Bois de santal','Guillaume Douarre'],
- src:[['Nouvelle-Calédonie : les premiers contacts avec les Européens — Encyclopædia Universalis','https://www.universalis.fr/encyclopedie/nouvelle-caledonie/3-les-premiers-contacts-avec-les-europeens/'],['Histoire de la Nouvelle-Calédonie — Université Laval, L’aménagement linguistique dans le monde','https://axl.cefan.ulaval.ca/pacifique/ncal3hist.htm'],['Chronologie de l’histoire kanak — Présence kanak','https://presencekanak.com/wp-content/uploads/2024/05/jso-chronologie-dates-knc.pdf'],['New Caledonia, history — Encyclopædia Britannica','https://www.britannica.com/place/New-Caledonia-French-unique-collectivity-Pacific-Ocean/History']]},
+ wiki:['Histoire de la Nouvelle-Calédonie','Bois de santal','Guillaume Douarre','Jules Dumont d\'Urville'],
+ src:[['Nouvelle-Calédonie : les premiers contacts avec les Européens — Encyclopædia Universalis','https://www.universalis.fr/encyclopedie/nouvelle-caledonie/3-les-premiers-contacts-avec-les-europeens/'],['Histoire de la Nouvelle-Calédonie — Université Laval, L’aménagement linguistique dans le monde','https://axl.cefan.ulaval.ca/pacifique/ncal3hist.htm'],['Chronologie de l’histoire kanak — Présence kanak','https://presencekanak.com/wp-content/uploads/2024/05/jso-chronologie-dates-knc.pdf'],['New Caledonia, history — Encyclopædia Britannica','https://www.britannica.com/place/New-Caledonia-French-unique-collectivity-Pacific-Ocean/History'],['Jules Dumont d’Urville — Larousse','https://www.larousse.fr/encyclopedie/personnage/wd/117344']]},
 
 /* 3 --------------------------------------------------------------- */
 {short:'1853 : la prise de possession',col:'fra',dur:48,when:[1853,1864],dates:'1853 – 1864',
@@ -338,7 +340,7 @@ var CH=[
   Ph(10,'1969 – 1972 : le « boom » du nickel','Le nickel se vend très cher. Des milliers de personnes arrivent de France, de Wallis-et-Futuna et de Tahiti pour travailler. Nouméa grandit très vite.','pol'),
   Ph(22,'1984 – 1988 : les « Événements »','Une partie des habitants, surtout kanak, veut l’indépendance ; une autre veut rester dans la France. Le pays connaît des années de violences, jusqu’au drame d’Ouvéa, en 1988.','ame'),
   Ph(31,'1988 et 1998 : les accords','Jean-Marie Tjibaou et Jacques Lafleur se serrent la main : ce sont les accords de Matignon. Trois provinces sont créées. En 1998, l’accord de Nouméa reconnaît l’identité kanak et organise le partage des pouvoirs.','kan'),
-  Ph(43,'2018 – 2021 : trois référendums','Trois fois, les électeurs votent pour ou contre l’indépendance. Le « non » l’emporte à chaque fois ; les indépendantistes n’ont pas participé au troisième vote. Après les graves violences de mai 2024, l’accord de Bougival (2025) est rejeté par le FLNKS, principal mouvement indépendantiste. Les élections provinciales ont enfin lieu le 28 juin 2026 : aucun camp n’a la majorité au Congrès. Les discussions continuent.','eur'),
+  Ph(43,'2018 – 2021 : trois référendums','Trois fois, les électeurs votent pour ou contre l’indépendance. Le « non » l’emporte à chaque fois ; les indépendantistes n’ont pas participé au troisième vote. Après les graves violences de mai 2024, l’accord de Bougival (2025) est rejeté par le FLNKS, principal mouvement indépendantiste. Les élections provinciales ont enfin lieu le 28 juin 2026 : aucun camp n’a la majorité au Congrès. Fin 2026, les discussions sur l’avenir du pays sont suspendues : les partis calédoniens attendent l’élection présidentielle française de 2027.','eur'),
   Ph(54,'Aujourd’hui','La Nouvelle-Calédonie compte 264 596 habitants (recensement de 2025). Environ deux sur trois vivent dans le Grand Nouméa. Pour la première fois depuis 1946, la population a baissé entre deux recensements.','kan')
  ],
  photos:[Sh('noumea',56,64,'tr',2)],
@@ -346,7 +348,7 @@ var CH=[
  mots:[['Citoyen','Personne qui a les mêmes droits et les mêmes devoirs que les autres habitants de son pays, dont le droit de vote.'],['Province','L’une des trois grandes collectivités du pays : Nord, Sud, îles Loyauté.'],['Référendum','Vote où tous les électeurs répondent par oui ou par non à une question.'],['Recensement','Comptage de tous les habitants.']],
  q:[['Que change l’année 1946 pour les Kanak ?','L’indigénat est supprimé : ils deviennent citoyens.'],['Quelles sont les trois provinces ?','La province Nord, la province Sud et la province des îles Loyauté.'],['Combien d’habitants compte la Nouvelle-Calédonie en 2025 ?','264 596, dont environ deux sur trois dans le Grand Nouméa.']],
  wiki:['Accords de Matignon (1988)','Accord de Nouméa','Démographie de la Nouvelle-Calédonie','Provinces de la Nouvelle-Calédonie'],
- src:[['La Nouvelle-Calédonie, des accords de Matignon au référendum de 2018 — Public Sénat','https://www.publicsenat.fr/actualites/politique/la-nouvelle-caledonie-des-accords-de-matignon-au-referendum-de-2018-83828'],['De Matignon à Bougival : repères chronologiques — Outremers360','https://outremers360.com/bassin-atlantique-appli/la-nouvelle-caledonie-des-accords-de-matignon-a-celui-de-bougival'],['La Nouvelle-Calédonie compte 264 596 habitants en 2025 (recensement ISEE) — Outremers360','https://outremers360.com/bassin-pacifique-appli/demographie-la-nouvelle-caledonie-compte-264-596-habitants-en-2025-cest-6-800-en-moins-en-six-ans'],['Accord complémentaire à Bougival (« Élysée-Oudinot »), janvier 2026 — Les Nouvelles Calédoniennes','https://www.lnc.nc/article/nouvelle-caledonie/politique/un-accord-signe-a-paris-pour-completer-bougival'],['Élections provinciales du 28 juin 2026 : contexte et résultats — Al Jazeera','https://www.aljazeera.com/news/2026/6/28/polls-open-in-new-caledonias-first-provincial-elections-since-2019']]}
+ src:[['La Nouvelle-Calédonie, des accords de Matignon au référendum de 2018 — Public Sénat','https://www.publicsenat.fr/actualites/politique/la-nouvelle-caledonie-des-accords-de-matignon-au-referendum-de-2018-83828'],['De Matignon à Bougival : repères chronologiques — Outremers360','https://outremers360.com/bassin-atlantique-appli/la-nouvelle-caledonie-des-accords-de-matignon-a-celui-de-bougival'],['La Nouvelle-Calédonie compte 264 596 habitants en 2025 (recensement ISEE) — Outremers360','https://outremers360.com/bassin-pacifique-appli/demographie-la-nouvelle-caledonie-compte-264-596-habitants-en-2025-cest-6-800-en-moins-en-six-ans'],['Accord complémentaire à Bougival (« Élysée-Oudinot »), janvier 2026 — Les Nouvelles Calédoniennes','https://www.lnc.nc/article/nouvelle-caledonie/politique/un-accord-signe-a-paris-pour-completer-bougival'],['Élections provinciales du 28 juin 2026 : contexte et résultats — Al Jazeera','https://www.aljazeera.com/news/2026/6/28/polls-open-in-new-caledonias-first-provincial-elections-since-2019'],['Avenir institutionnel : malgré la suspension des discussions, l’État dit refuser « le statu quo » — Les Nouvelles Calédoniennes (25/11/2026)','https://www.lnc.nc/article/avenir-institutionnel-malgre-la-suspension-des-discussions-l-etat-dit-refuser-le-statu-quo']]}
 ];
 
 A.add({id:'caledonie',title:'Histoire de la Nouvelle-Calédonie',tag:'9 chapitres · peuplement, bagne, colonisation, nickel',col:'kan',proj:'globe',
