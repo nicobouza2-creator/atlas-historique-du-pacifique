@@ -151,7 +151,7 @@ var CH=[
   L(13,3.06,36.75,'Alger',{mark:'ville',sub:'prise en 1830',dy:-12,end:18}),
   L(20,2.5,46.6,'Plus de 9 millions d’électeurs (1848)',{nomark:true,big:true,end:37}),
   L(40,-61.4,16.2,'Guadeloupe, Martinique',{dx:-10,al:'right'}),L(40.5,-53.1,3.9,'Guyane',{dx:10,al:'left'}),
-  L(41,55.5,-21.1,'La Réunion',{dx:10,al:'left'}),L(41.5,-16.5,16.03,'Saint-Louis (Sénégal)',{dx:-10,al:'right'})
+  L(41,55.5,-21.1,'La Réunion',{dx:10,al:'left'}),L(41.5,-16.5,16.03,'Saint-Louis (Sénégal)',{dx:10,al:'left'})
  ],
  pulses:[Pu(1,2.35,48.86,'#ffd166'),Pu(40,-61.4,16.2,'#ff9ecb',true)],
  ph:[
@@ -296,7 +296,7 @@ var CH=[
  routes:[r(GRIS,9,13,3.4,[[6.5,50.8],[4.4,50.4],[3.4,49.4],[3.2,48.95]]),r('fra',13,15,3.4,[[2.5,48.6],[3.5,48.95]],{straight:true,step:0.02}),r('#7a5b2a',15,19,2.6,FO,{nohead:true,dash:true})],
  labels:[
   L(1,18.41,43.86,'Sarajevo',{mark:'site',sub:'28 juin 1914',dy:-12,end:8}),L(3,10.5,51.5,'Allemagne',{nomark:true,end:8}),L(3.5,16,47.8,'Autriche-Hongrie',{nomark:true,end:8}),L(4,37,56,'Russie',{nomark:true,end:8}),
-  L(13,3.5,48.95,'La Marne',{mark:'site',sub:'septembre 1914',dx:-10,dy:10,al:'right'}),L(16,2.9,50.2,'Le front',{nomark:true,sub:'de la mer du Nord à la Suisse',dx:-10,al:'right',end:28}),
+  L(13,3.5,48.95,'La Marne',{mark:'site',sub:'septembre 1914',dx:10,dy:14,al:'left'}),L(16,2.6,51.05,'Le front',{nomark:true,sub:'de la mer du Nord à la Suisse',dx:-10,al:'right',end:28}),
   L(20,5.39,49.16,'Verdun',{mark:'site',sub:'1916',dx:10,al:'left',gold:true}),L(22,2.7,49.97,'Somme',{mark:'site',sub:'1916',dy:-14}),
   L(40,166.44,-22.27,'Nouméa',{mark:'port',sub:'départ des soldats',dx:10,al:'left'}),L(44,165.2,-21.0,'Révolte kanak, 1917',{nomark:true,dx:-10,al:'right',zmin:8}),
   L(50,2.9,49.43,'Rethondes',{mark:'site',sub:'11 novembre 1918',dx:-10,al:'right',gold:true})
@@ -324,9 +324,9 @@ var CH=[
  routes:[r(GRIS,0.5,4,3.4,[[6.8,50.2],[4.94,49.7],[3.0,49.4],[2.35,48.86]]),r('lap',48,52,3.4,[[-1.2,50.4],[-0.8,49.35]],{straight:true,step:0.02}),r('lap',52,54,3.2,[[6.3,42.3],[6.6,43.2]],{straight:true,step:0.02})],
  labels:[
   L(1,4.94,49.7,'Sedan',{mark:'site',sub:'mai 1940',dx:10,al:'left',end:13}),
-  L(5,1.5,48.2,'Zone occupée',{nomark:true,big:true,end:27}),L(5.5,2.8,45.2,'Zone « libre »',{nomark:true,big:true,sub:'occupée à son tour en 1942',end:27}),
+  L(5,1.5,48.2,'Zone occupée',{nomark:true,big:true,end:27}),L(5.5,4.4,44.4,'Zone « libre »',{nomark:true,big:true,sub:'occupée à son tour en 1942',end:27}),
   L(9,-0.13,51.5,'Londres',{mark:'ville',sub:'appel du 18 juin 1940',dx:10,al:'left',gold:true,end:13}),
-  L(15,3.43,46.13,'Vichy',{mark:'ville',sub:'gouvernement de Pétain',dx:10,al:'left',end:27}),L(20,2.45,48.92,'Drancy',{mark:'site',sub:'camp d’internement',dx:10,dy:-8,al:'left',end:27}),
+  L(15,3.43,46.13,'Vichy',{mark:'ville',sub:'gouvernement de Pétain',dx:-10,al:'right',end:27}),L(20,2.45,48.92,'Drancy',{mark:'site',sub:'camp d’internement',dx:-10,dy:-10,al:'right',end:27}),
   L(29,166.44,-22.27,'Nouméa',{mark:'port',sub:'ralliement, 19 septembre 1940',dx:10,al:'left',gold:true}),
   L(39,23.47,31.6,'Bir Hakeim',{mark:'site',sub:'1942, Bataillon du Pacifique',dx:10,al:'left',gold:true}),
   L(49,-0.8,49.35,'Normandie',{mark:'site',sub:'6 juin 1944',dy:-14}),L(53,6.6,43.2,'Provence',{mark:'site',sub:'15 août 1944',dx:10,al:'left'}),

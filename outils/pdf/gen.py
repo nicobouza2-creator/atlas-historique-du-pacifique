@@ -2,7 +2,7 @@
 import json, sys, os, io, re
 from gen_base import *
 X = {}
-for _m in ('extras', 'extras2', 'extras3', 'extras4', 'extras5', 'extras6'):   # extras5 = Vivre ensemble (EMC)
+for _m in ('extras', 'extras2', 'extras3', 'extras4', 'extras5', 'extras6', 'extras7'):   # extras5 = Vivre ensemble (EMC), extras7 = Histoire de France
     try: X.update(__import__(_m).X)
     except ImportError: pass
 from reportlab.platypus import BaseDocTemplate, PageTemplate, Frame, NextPageTemplate, PageBreak, KeepTogether, CondPageBreak
@@ -11,7 +11,7 @@ from reportlab.lib.pagesizes import A4
 ATLAS = '/home/claude/repo/'; OUT = '/home/claude/dossiers/pdf/'; os.makedirs(OUT, exist_ok=True)
 D = json.load(open('/home/claude/dossiers/data.json')); IMG = D['IMG']
 W, H = A4; M = 17 * mm; FW = W - 2 * M
-PREFIX = {'pacifique': 'P', 'caledonie': 'NC', 'monde': 'PT', 'decouvertes': 'GD', 'geonc': 'GN', 'nickel': 'NI', 'mondial': 'MO', 'emc': 'EMC', 'colonies': 'CO', 'guerres': 'GM', 'monde45': 'M45', 'republique': 'RF'}
+PREFIX = {'pacifique': 'P', 'caledonie': 'NC', 'monde': 'PT', 'decouvertes': 'GD', 'geonc': 'GN', 'nickel': 'NI', 'mondial': 'MO', 'emc': 'EMC', 'colonies': 'CO', 'guerres': 'GM', 'monde45': 'M45', 'republique': 'RF', 'france': 'FR'}
 COLLEGE_T = {'colonies', 'guerres', 'monde45', 'republique'}   # volets de l’atlas du collège (même liste que gen_build.COLLEGE)
 def NOMT(vol): return 'Atlas d’histoire — Collège' if vol in COLLEGE_T else 'Atlas historique du Pacifique'
 def code(vol, ci): return PREFIX.get(vol, 'X') + '-%02d' % (ci + 1)

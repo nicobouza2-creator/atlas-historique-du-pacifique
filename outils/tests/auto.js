@@ -13,7 +13,7 @@ window.__auto=function(vi,ci,lvl){
     else if(q.k==='libre'){w.querySelector('textarea').value='réponse test';ck(B('Voir une réponse possible',w),'voir');ck(B('✔ J’avais l’essentiel',w),'essentiel');}
     if(!w.classList.contains('done'))log.push('non validée : '+(q.q||'').slice(0,50));
   }
-  ck([].slice.call(box.querySelectorAll('.enq-choices button')).find(function(b){return b.textContent.indexOf(lvl==='p'?'🎒':'🎓')===0;}),'niveau');
+  ck([].slice.call(box.querySelectorAll('.enq-choices button')).find(function(b){return b.textContent.trim().indexOf(lvl==='p'?(window.ENQ_LV?ENQ_LV.p:'École'):(window.ENQ_LV?ENQ_LV.c:'Collège'))===0;}),'niveau');
   ck(box.querySelectorAll('.enq-choices')[1].children[0],'hypothèse');
   ck(B('Commencer l’enquête ▶'),'commencer');
   e.pg.forEach(function(p,pi){
@@ -21,7 +21,7 @@ window.__auto=function(vi,ci,lvl){
     if(ws.length!==qs.length)log.push('p'+pi+' : '+ws.length+' blocs pour '+qs.length+' questions');
     qs.forEach(function(q,k){answer(ws[k],q);});
     if(!box.querySelector('.enq-docs').children.length)log.push('p'+pi+' sans document');
-    ck(B(pi<e.pg.length-1?'Page suivante ▶':'Conclure l’enquête 🏁'),'suivant p'+pi);
+    ck(B(pi<e.pg.length-1?'Page suivante ▶':'Conclure l’enquête'),'suivant p'+pi);
   });
   var ws=box.querySelectorAll('.enq-main .enq-q');
   if(lvl==='p')answer(ws[0],{k:'trou',q:e.f.p});
