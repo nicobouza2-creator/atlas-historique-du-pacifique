@@ -127,7 +127,7 @@ var CH=[
  ],
  pulses:[Pu(26,16.76,49.15,'#ffd166'),Pu(36,37.6,55.75,'#fb7185',true),Pu(50,-5.7,-15.95,'#ffd166',true)],
  ph:[
-  Ph(0,'1799 : un général prend le pouvoir','Le général Napoléon Bonaparte, né à Ajaccio en 1769, est célèbre pour ses victoires en Italie et en Égypte. En novembre 1799, il prend le pouvoir par un coup d’État.','esp'),
+  Ph(0,'1799 : un général prend le pouvoir','Le général Napoléon Bonaparte, né à Ajaccio en 1769, est devenu célèbre pendant les campagnes d’Italie et d’Égypte. En novembre 1799, il prend le pouvoir par un coup d’État.','esp'),
   Ph(8,'1804 : l’Empire','Le 2 décembre 1804, Napoléon est sacré empereur des Français à Notre-Dame de Paris. Il gouverne seul ; les journaux sont surveillés.','esp'),
   Ph(12,'Ce qui reste de Napoléon','Il crée des institutions qui existent encore : les préfets dans chaque département (1800), la Banque de France (1800), la Légion d’honneur et les lycées (1802), le Code civil (1804), le baccalauréat (1808).','esp'),
   Ph(19,'1811 : le Grand Empire','Après ses victoires, comme Austerlitz en 1805, Napoléon domine une grande partie de l’Europe. L’Empire va de Hambourg à Rome. Ses frères et ses alliés gouvernent les pays voisins.','esp'),
@@ -155,7 +155,7 @@ var CH=[
  ],
  pulses:[Pu(1,2.35,48.86,'#ffd166'),Pu(40,-61.4,16.2,'#ff9ecb',true)],
  ph:[
-  Ph(0,'1815 : le retour des rois','Après Napoléon, les frères de Louis XVI reviennent : Louis XVIII, puis Charles X. Seuls les hommes riches peuvent voter : moins de 100 000 électeurs pour tout le pays.','pap'),
+  Ph(0,'1815 : le retour des rois','Après Napoléon, les frères de Louis XVI reviennent : Louis XVIII, puis Charles X. Seuls les hommes riches peuvent voter : environ 100 000 électeurs pour tout le pays.','pap'),
   Ph(9,'1830 : les Trois Glorieuses','En juillet 1830, Paris se soulève contre Charles X. Louis-Philippe devient « roi des Français ». La même année, l’armée française prend Alger : c’est le début de la conquête de l’Algérie.','pap'),
   Ph(19,'Février 1848 : la IIe République','Une nouvelle révolution chasse Louis-Philippe. La République est proclamée à Paris, le 24 février 1848.','pap'),
   Ph(26,'Mars 1848 : le suffrage universel masculin','Tous les hommes de 21 ans et plus obtiennent le droit de vote : la France passe d’environ 250 000 électeurs à plus de 9 millions. Les femmes devront attendre 1944.','pap'),
